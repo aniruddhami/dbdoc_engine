@@ -1,0 +1,109 @@
+<%= turbo_frame_tag 'tables_results' do %>
+  <% if tables.empty? %>  <%# Check if there are no tables available %>
+    <div class='text-center py-5'>
+      <i class='bi bi-search fs-1 text-muted mb-3'></i>
+      <h5 class='text-muted'><%= t('dbdoc.no_tables_found') %></h5>
+      <% if params[:search].present? || params[:group_filter].present? %>
+        <%# Show a message with a link to view all tables if search or filter is applied %>
+        <p class='text-muted'><small><%= t('dbdoc.try_different_criteria') %><%= link_to t('dbdoc.view_all_tables'), dbdoc_engine.admin_db_design_dynamic_tables_path %></small></p>
+      <% else %>
+        <%# If no search or filter is applied, prompt the user to create a new table %>
+        <p class='text-muted'><small><%= t('dbdoc.get_started_by_creating_new_table') %></small></p>
+      <% end %>
+    </div>
+  <% else %>  <%# If there are tables available, display them in a table format %>
+    <div class='card card-custom shadow mb-4'>
+      <div class='card-body p-0'>
+        <div class='table-responsive p-1'>
+          <table class='table mb-0 fs-6'>
+            <thead class='table-secondary bg-light'>
+            <tr>
+            <th class='text-custom-secondary' width="20%"><small><i class='bi bi-folder me-2'></i><%= t('dbdoc.table_group') %></small></th>
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.table_name') %></small></th>
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.physical_name') %></small></th>
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.columns') %></small></th>
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.description') %></small></th>
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.actions') %></small></th>
+          </tr>
+            </thead>
+            <tbody>
+              <% grouped_tables = tables.group_by(&:db_design_table_group) %>  <%# Group tables by their respective table groups %>
+              <% grouped_tables.each do |group, tables| %>
+                <% tables.each_with_index do |table, index| %>
+                  <tr>
+                    <% if index == 0 %>  <%# Only display the group name in the first row of the group %>
+                      <td class='fw-medium border-end bg-light bg-opacity-25' rowspan='<%= tables.length %>'>
+                        <% if group %>
+                          <%# Display the group name and color indicator with table count in brackets %>
+                          <div class='d-flex align-items-center'>
+                            <span class='me-2 rounded-circle colour-circle' style='background-color: <%= group.group_color %>;'></span>
+                            <span>
+                              <small><%= group.group_name %> (<%= tables.size %>)</small>
+                            </span>
+                          </div>
+                        <% end %>
+                      </td>
+                    <% end %>
+                    <%# Display table name only %>
+                    <td class='fw-medium'>
+                      <small><%= link_to table.table_name, dbdoc_engine.show_table_info_admin_db_design_dynamic_table_path(table), class: 'text-decoration-none text-custom-primary', data: { turbo_frame: "_top" } %></small>
+                    </td>
+                    <%# Display physical table name in a separate column %>
+                    <td class='text-muted'>
+                      <%= link_to dbdoc_engine.show_table_info_admin_db_design_dynamic_table_path(table), class: 'text-decoration-none text-muted', data: { turbo_frame: "_top" } do %>
+                        <small><%= table.physical_table_name %></small>
+                      <% end %>
+                    </td>
+                    <%# Display the number of columns in the table %>
+                    <td>
+                      <span>
+                        <small><%= table.db_design_dynamic_columns.size %></small>
+                      </span>
+                    </td>
+                    <%# Display table description with truncation and tooltip %>
+                    <td>
+                      <div class='description-text truncate-by-width' data-bs-toggle="tooltip" title="<%= table.description %>">
+                        <small><%= table.description %></small>
+                      </div>
+                    </td>
+                    <%# Display action buttons right-aligned: Edit, Export to Excel, Delete %>
+                    <td>
+                      <div class='d-flex justify-content-end gap-2'>
+                        <% if can_edit? %>
+                          <%# Edit button %>
+                          <%= link_to dbdoc_engine.edit_admin_db_design_dynamic_table_path(table), class: 'btn btn-outline-warning btn-sm px-2 shadow-sm', data: { turbo_frame: '_top' } do %>
+                            <small><i class='bi bi-pencil-square'></i></small>
+                          <% end %>
+                        <% end %>
+                        <%# Export to Excel button with download icon %>
+                        <%= link_to dbdoc_engine.export_to_excel_admin_db_design_dynamic_table_path(table, format: :xlsx),
+                                    class: 'btn btn-outline-primary btn-sm px-2 shadow-sm',
+                                    target: '_blank',
+                                    data: { turbo: false } do %>
+                          <small><i class='bi bi-download'></i></small>
+                        <% end %>
+                        <% if can_edit? %>
+                          <%# Delete button with confirmation prompt %>
+                          <%= button_to dbdoc_engine.admin_db_design_dynamic_table_path(table),
+                                      method: :delete,
+                                      data: { confirm: 'Are you sure?', turbo: false },
+                                      class: 'btn btn-outline-danger btn-sm px-2 shadow-sm' do %>
+                            <small><i class='bi bi-trash-fill'></i></small>
+                          <% end %>
+                        <% end %>
+                      </div>
+                    </td>
+                  </tr>
+                <% end %>
+              <% end %>
+            </tbody>
+          </table>
+          <%# Pagination for the tables list %>
+          <div class='d-flex mt-3 justify-content-end p-3'>
+            <small><%= paginate tables, theme: 'dbdoc_engine' %></small>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

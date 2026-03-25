@@ -1,0 +1,50 @@
+<div class='shadow rounded-3 main-content-body mb-3' data-controller='table-details'>
+  <%= render 'dbdoc_engine/home/partials/breadcrumb_navigation', locals: { group: group, table: table } %>
+  <div class='table-information-below rounded-1'>
+    <div class='d-flex align-items-center justify-content-between py-2 px-3 shadow-sm group-header'
+         data-action='click->table-details#toggleFieldsHeader'>
+      <div class='main-left'>
+        <div class='d-flex align-items-center me-3 group-header-left'>
+          <div class='badge d-inline-flex align-items-center justify-content-center rounded-circle ms-2 fw-bold group-count-badge'
+               style='background-color: rgba(83, 102, 160, 0.3); color: #5366A0; width: 23px; height: 22px;'>
+            <i class="bi bi-info-circle-fill" style="color: #5366A0; font-size: 14px;"></i>
+          </div>
+        </div>
+        <span class='group-name'><%= t('dbdoc.table_information') %></span>
+      </div>
+      <button class='border-0 rounded-pill fw-medium fs-7 py-1 px-4 view-button active'>
+        <%= t('dbdoc.view') %>
+      </button>
+    </div>
+    <div class='group-content active' data-table-details-target='fieldsContent'>
+      <div class="container-fluid ps-4">
+        <div class="row table-info-row">
+          <div class="col-md-4 col-12 table-info-col">
+            <div class="table-info-label"><%= t('dbdoc.table_name') %></div>
+            <div class="table-info-value"><%= table.table_name %></div>
+            <div class="table-info-label"><%= t('dbdoc.physical_table_name') %></div>
+            <div class="table-info-value"><%= table.physical_table_name %></div>
+          </div>
+          <div class="col-md-4 col-12 table-info-col">
+            <div class="table-info-label"><%= t('dbdoc.created_by') %></div>
+            <div class="table-info-value"><%= table.created_by %></div>
+            <div class="table-info-label"><%= t('dbdoc.created_at') %></div>
+            <div class="table-info-value"><%= table.created_at&.strftime('%Y-%m-%d %H:%M:%S') %></div>
+          </div>
+          <div class="col-md-4 col-12 table-info-col">
+            <div class="table-info-label"><%= t('dbdoc.updated_by') %></div>
+            <div class="table-info-value"><%= table.updated_by %></div>
+            <div class="table-info-label"><%= t('dbdoc.updated_at') %></div>
+            <div class="table-info-value"><%= table.updated_at&.strftime('%Y-%m-%d %H:%M:%S') %></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="table-info-label mb-1"><%= t('dbdoc.remarks') %></div>
+            <div class="table-info-value"><%= table.description %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

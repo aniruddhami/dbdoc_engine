@@ -1,0 +1,60 @@
+<!-- Custom Styled Breadcrumbs -->
+  <div class='d-flex align-items-center mb-3 breadcrumb-container mt-4 ms-5'>
+    <a href='<%= dbdoc_engine.root_path %>' class='text-decoration-none text-muted'>
+      <small><i class='bi bi-house-door'></i></small>
+    </a>
+    <span class='slash'> / </span>
+    <a href="<%= dbdoc_engine.admin_dashboard_path(locale: I18n.locale) %>" class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.dashboardbread') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <a href='<%= dbdoc_engine.admin_db_design_dynamic_tables_path %>' class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.dynamic_tables_header') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <small><span class='text-custom-primary fw-medium'><%= t('dbdoc.deleted_table_groups') %></span></small>
+  </div>
+<div class='container-fluid mt-4 ps-5 pe-5'>
+  <!-- Page Heading -->
+  <div class='mb-4'>
+    <h4 class='fw-bold mb-0 text-custom-primary mb-4'>
+      <%= t('dbdoc.deleted_table_groups_h') %>
+    </h4>
+    <!-- Responsive search and action buttons row -->
+    <div class='row mb-3'>
+      <!-- Search Form -->
+      <div class='col-lg-8 col-md-7 col-sm-12 mb-2 mb-md-0'>
+        <%= form_with url: deleted_groups_admin_db_design_table_groups_path,
+                      method: :get,
+                      data: { turbo_frame: 'deleted_table_groups_results', controller: 'auto-submit' } do |f| %>
+          <%= f.hidden_field :locale, value: I18n.locale %>
+          <div class='input-group shadow-sm'>
+            <span class='input-group-text bg-white border-end-0'>
+              <i class='bi bi-search text-muted'></i>
+            </span>
+            <%= f.text_field :search,
+                            value: params[:search],
+                            class: 'form-control border-start-0',
+                            placeholder: t('dbdoc.search_by_group_name'),
+                            'aria-label': 'Search deleted groups',
+                            data: { action: 'input->auto-submit#submit' } %>
+            <% if params[:search].present? %>
+              <%= link_to dbdoc_engine.deleted_groups_admin_db_design_table_groups_path, class: 'btn btn-outline-secondary' do %>
+                <small><i class='bi bi-x-circle'></i> Clear</small>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      <!-- Action Button -->
+      <div class='col-lg-4 col-md-5 col-sm-12 d-flex justify-content-md-end justify-content-sm-start mt-2 mt-md-0'>
+        <%= link_to dbdoc_engine.admin_db_design_table_groups_path,
+                    class: 'btn btn-outline-primary shadow-sm d-flex align-items-center' do %>
+          <small><i class='bi bi-eye-fill me-2'></i><span class="d-none d-sm-inline"><%= t('dbdoc.show_active') %></span></small>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <!-- Render Partial for Deleted Table Groups -->
+  <%= render 'deleted_table_groups_list', table_groups: @table_groups %>
+</div>

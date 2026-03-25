@@ -1,0 +1,94 @@
+<%# Group details page showing tables within a specific table group %>
+<div class='group-details' data-controller='group-details'>
+  <div class='groupdetailsinner py-4 pe-4'>
+    <div class='shadow rounded-3 main-content-body'>
+      <%# Breadcrumb navigation %>
+      <div class='d-flex align-items-center mb-2'>
+      <nav aria-label="breadcrumb">
+  <ol class="breadcrumb mb-2 align-items-center" style="background: none; padding: 0; margin: 0;">
+    <!-- Tablegroups button -->
+    <li class="breadcrumb-item p-0 m-0">
+      <button
+        class="dbdocs-breadcrumb"
+        data-action="click->group-details#navigateToEcommerce"
+        type="button">
+        <%= t('dbdoc.tablegroups') %>
+      </button>
+    </li>
+    <!-- Group name as active breadcrumb -->
+    <li class="breadcrumb-item active dbdoc-breadcrumb p-0 m-0" aria-current="page">
+      <%= @group.group_name %>
+    </li>
+  </ol>
+</nav>
+      </div>
+      <%# Group section with colored left border %>
+      <div class='bg-white rounded-1 shadow-sm mb-4 group-section' style='border-left: 4px solid <%= @group.group_color %>;'>
+        <div class='d-flex align-items-center justify-content-between py-2 px-2 shadow-sm group-header' data-action='click->group-details#toggleGroupContentHeader'>
+          <div class='main-left'>
+            <div class='d-flex align-items-center me-3 group-header-left'>
+              <%# Table count badge with semi-transparent background of group color %>
+              <div class='badge d-inline-flex align-items-center justify-content-center rounded-circle ms-2 fw-bold group-count-badge'
+                   style='background-color: <%= hex_to_rgba(@group.group_color) %>; color: <%= @group.group_color %>;'>
+                <%= @tables_count %>
+              </div>
+            </div>
+            <span class='group-name'><%= @group.group_name %></span>
+          </div>
+          <%# Toggle button for group content visibility %>
+          <button class='border-0 rounded-pill fw-medium fs-7 py-1 px-4 view-button active'
+                  data-group-details-target='viewButton'
+                  data-action='click->group-details#toggleGroupContent'>
+            <%= t('dbdoc.view') %>
+          </button>
+        </div>
+        <%# Group content section initially active/visible %>
+        <div class='group-content active' data-group-details-target='groupContent'>
+          <div class='second-page-inner table-responsive'>
+            <table class='secondpagtable'>
+              <thead>
+                <tr class='second-page-header'>
+                  <th class='fw-bold group-content-names3 name-second'><%= t('dbdoc.name') %></th>
+                  <th class='fw-bold group-content-names3 physical-second'><%= t('dbdoc.physicalname') %></th>
+                  <th class='fw-bold group-content-names3 column-second'><%= t('dbdoc.columncount') %></th>
+                  <th class='group-content-notes fw-bold remarks-second'><%= t('dbdoc.remarks') %></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if @tables_count == 0 %>
+                  <tr>
+                    <td colspan='4' class='no-tables-message'>
+                      <%= t('dbdoc.no_tables_created_in_this_group_yet') %>
+                    </td>
+                  </tr>
+                <% else %>
+                  <% @group.db_design_dynamic_tables.each do |table| %>
+                    <tr class='group-table-row2'>
+                      <td class='group-table-names2'>
+                        <svg width='11' height='11' viewBox='0 0 11 11' xmlns='http://www.w3.org/2000/svg'>
+                          <rect width='11' height='11' fill='<%= @group.group_color %>'/>
+                        </svg>
+                        <a href='<%= dbdoc_engine.table_details_path(table.id) %>' class='table-link'>
+                          <%= table.table_name %>
+                        </a>
+                      </td>
+                      <td class='group-table-names2'>
+                        <%= table.physical_table_name || 'N/A' %>
+                      </td>
+                      <td class='group-table-names2'>
+                        <%= column_count(table) %>
+                      </td>
+                      <td class='group-table-notes2'>
+                        <%= table.description || 'No description available' %>
+                      </td>
+                    </tr>
+                  <% end %>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

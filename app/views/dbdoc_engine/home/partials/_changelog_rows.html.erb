@@ -1,0 +1,35 @@
+<% if changelogs.any? %>
+  <!-- Check if there are any changelog records -->
+  <% changelogs.each do |log| %>
+    <!-- Iterate over each changelog entry -->
+    <tr>
+      <!-- Display the timestamp of the change, formatted as 'YYYY-MM-DD HH:MM:SS' -->
+      <td class='contents-changelog'><%= log.change_timestamp.strftime('%Y-%m-%d %H:%M:%S') %></td>
+
+      <td>
+        <!-- Render a partial to display an action badge based on the action type -->
+        <%= render 'dbdoc_engine/home/partials/action_badge', action_type: log.action_type %>
+      </td>
+
+      <!-- Display the entity type after formatting it using a helper method -->
+      <td class='contents-changelog'><%= format_entity_type(log.entity_type) %></td>
+
+      <!-- Display the name of the changed entity -->
+      <td class='contents-changelog'><%= log.entity_name %></td>
+
+      <!-- Display the change description with a max width of 250px and text truncation -->
+      <td class='contents-changelog text-truncate'><%= log.description %></td>
+
+      <!-- Display the name of the user who made the change -->
+      <td class='contents-changelog'><%= log.changed_by %></td>
+
+      <!-- Link to view more details about the specific changelog entry -->
+      <td><%= link_to t('dbdoc.view'), dbdoc_engine.changelog_details_path(log), class: 'view-changelog' %></td>
+    </tr>
+  <% end %>
+<% else %>
+  <!-- If no changelogs exist, display a message -->
+  <tr>
+    <td colspan='7' class='text-center text-muted'>No changes found matching your criteria.</td>
+  </tr>
+<% end %>

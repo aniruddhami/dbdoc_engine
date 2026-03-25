@@ -1,0 +1,12 @@
+<svg width="35" height="35" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="25" cy="25" r="25" fill="white" />
+
+  <!-- Table Icon -->
+  <rect x="12" y="12" width="20" height="5" rx="3" fill="#5366A0"/>
+  <rect x="12" y="20" width="20" height="5" rx="3" fill="#5366A0"/>
+  <rect x="12" y="28" width="20" height="5" rx="3" fill="#5366A0"/>
+
+  <!-- Shield Icon (Attached to the Bottom Right) -->
+  <path d="M30 28 L40 30 L40 37 Q35 42 30 37 Z" fill="#5366A0" stroke="#5366A0" stroke-width="2"/>
+</svg>

@@ -1,0 +1,157 @@
+<!-- Table row for a single column in the group/table details -->
+<tr class='group-table-row table-details-row'>
+  <!-- Logical (display) name of the column, with group color dot -->
+  <td>
+    <div class='d-flex align-items-center truncate-text third-row third-color'>
+      <!-- Colored square representing the group color -->
+      <svg width='11' height='11' viewBox='0 0 11 11' xmlns='http://www.w3.org/2000/svg' class='me-2'>
+        <rect width='11' height='11' fill='<%= group.group_color %>' />
+      </svg>
+      <span><%= column.column_name %></span>
+    </div>
+  </td>
+
+  <!-- Physical column name in the database -->
+  <td>
+    <div class='third-color'><%= column.physical_column_name %></div>
+  </td>
+
+  <!-- Data type with info icon for tooltip -->
+  <td>
+    <div class='d-flex align-items-center third-color'>
+      <div class='truncate-text me-2'><%= column.data_type %></div>
+      <!-- Info icon triggers tooltip with data type details -->
+      <i class='bi bi-info-circle-fill info-icon'
+         data-action='click->table-details#toggleTooltip'
+         data-table-details-target='infoIcon'
+         data-type='<%= column.data_type %>'></i>
+    </div>
+  </td>
+
+  <!-- Length or size of the column -->
+  <td>
+    <span class='third-color'>
+      <%= column.length %>
+    </span>
+  </td>
+
+  <!-- Column settings: PK, NOT NULL, FK, Candidate, Indexed -->
+  <td>
+        <% if column.is_primary_key %>
+      <span class="badge bg-info me-1 mb-1 constraint-badge"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            data-bs-custom-class="custom-tooltip"
+            data-bs-html="true"
+            title="<div class='type-tooltip-content'>
+                    <div class='type-tooltip-heading'>PK</div>
+                    <div class='type-tooltip-desc'>Uniquely identifies each row (primary key).<br>各行を一意に識別する主キー。</div>
+                  </div>">🔑 PK</span>
+    <% end %>
+    <% if column.not_null %>
+      <span class="badge bg-secondary me-1 mb-1 constraint-badge"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            data-bs-custom-class="custom-tooltip"
+            data-bs-html="true"
+            title="<div class='type-tooltip-content'>
+                    <div class='type-tooltip-heading'>NOT NULL</div>
+                    <div class='type-tooltip-desc'>This column cannot be empty.<br>このカラムは必ず値が必要です。</div>
+                  </div>">NOT NULL</span>
+    <% end %>
+    <% if column.is_foreign_key %>
+      <span class="badge bg-darkblue me-1 mb-1 constraint-badge"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            data-bs-custom-class="custom-tooltip"
+            data-bs-html="true"
+            title="<div class='type-tooltip-content'>
+                    <div class='type-tooltip-heading'>FK</div>
+                    <div class='type-tooltip-desc'>Links to another table (foreign key).<br>他のテーブルへの参照（外部キー）。</div>
+                  </div>">🔑 FK</span>
+    <% end %>
+    <% if column.is_candidate_key %>
+      <span class="badge bg-orange me-1 mb-1 constraint-badge"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            data-bs-custom-class="custom-tooltip"
+            data-bs-html="true"
+            title="<div class='type-tooltip-content'>
+                    <div class='type-tooltip-heading'>CANDIDATE</div>
+                    <div class='type-tooltip-desc'>Can uniquely identify rows (candidate key).<br>行を一意に識別できる候補キー。</div>
+                  </div>">CANDIDATE</span>
+    <% end %>
+    <% if column.is_indexed %>
+      <span class="badge bg-green me-1 mb-1 constraint-badge"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            data-bs-custom-class="custom-tooltip"
+            data-bs-html="true"
+            title="<div class='type-tooltip-content'>
+                    <div class='type-tooltip-heading'>INDEXED</div>
+                    <div class='type-tooltip-desc'>Speeds up searches (indexed column).<br>検索を高速化するインデックス付きカラム。</div>
+                  </div>">INDEXED</span>
+    <% end %>
+    <% if column.is_unique_key %>
+      <span class="badge bg-yellow me-1 mb-1 constraint-badge"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            data-bs-custom-class="custom-tooltip"
+            data-bs-html="true"
+            title="<div class='type-tooltip-content'>
+                    <div class='type-tooltip-heading'>UNIQUE</div>
+                    <div class='type-tooltip-desc'>Ensures all values are unique in this column.<br>このカラムの値がすべて一意であることを保証します。</div>
+                  </div>">UNIQUE</span>
+    <% end %>
+  </td>
+
+  <!-- Foreign key reference: link to referenced table/column if available -->
+  <td>
+    <div>
+      <% if column.is_foreign_key && column.foreign_table_name.present? %>
+        <% foreign_table = DbdocEngine::DbDesignDynamicTableQueries.find_by_table_name(column.foreign_table_name) %>
+        <% if foreign_table %>
+          <!-- Link to referenced table details page -->
+          <a href='<%= dbdoc_engine.table_details_path(foreign_table.id) %>' class='table-link'>
+            <%= column.foreign_table_name %>.<%= column.foreign_column_name %>
+          </a>
+        <% else %>
+          <!-- Show reference as plain text if table not found -->
+          <%= column.foreign_table_name %>.<%= column.foreign_column_name %>
+        <% end %>
+      <% end %>
+    </div>
+  </td>
+
+  <!-- Default value for the column, or 'N/A' if not set -->
+  <td>
+    <div class='text-secondary'>
+      <%= column.default_value || 'N/A' %>
+    </div>
+  </td>
+
+  <!-- Sample value for the column, or 'N/A' if not set -->
+  <td>
+    <div class='text-secondary'>
+      <%= column.sample_value || 'N/A' %>
+    </div>
+  </td>
+
+  <!-- Decimal Precision for the column, or 'N/A' if not set -->
+  <td>
+    <div class='text-secondary'>
+      <%= column.decimal_precision || 'N/A' %>
+    </div>
+  </td>
+
+  <!-- Remarks or description for the column -->
+  <td>
+    <div class='column-description text-truncate third-color' title='<%= column.description %>'>
+      <% if column.description.present? %>
+        <%= column.description.split.first(10).join(' ') %><%= column.description.split.count > 10 ? '...' : '' %>
+      <% else %>
+        <small>-</small>
+      <% end %>
+    </div>
+  </td>
+</tr>

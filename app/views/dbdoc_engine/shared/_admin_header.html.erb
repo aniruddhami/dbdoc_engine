@@ -1,0 +1,78 @@
+<nav class='navbar navbar-expand-lg navbar-dark shadow-sm admin-navbar'>
+  <div class='container-fluid'>
+    <!-- Admin Panel Brand -->
+    <a class='navbar-brand fw-bold text-white d-flex align-items-center p-2 <%= 'active' if controller_path == 'dbdoc_engine/admin/dashboard' %>' href='<%= admin_dashboard_path %>'>
+      <i class='bi bi-person-fill-gear me-2'></i><%= t('dbdoc.admin_panel') %>
+    </a>
+
+    <!-- Navbar Toggler Button for Mobile View -->
+    <button class='navbar-toggler' type='button' data-bs-toggle='collapse' data-bs-target='#adminNavbar'>
+      <span class='navbar-toggler-icon'></span>
+    </button>
+
+    <div class='collapse navbar-collapse' id='adminNavbar'>
+      <!-- Left-aligned Navigation Links -->
+      <ul class='navbar-nav'>
+        <% if current_user && current_user.admin_or_higher? %>
+          <li class='nav-item ms-1'>
+            <%= link_to t('dbdoc.table_groups_header'), dbdoc_engine.admin_db_design_table_groups_path, class: "nav-link #{admin_nav_active?('db_design_table_groups') ? 'active' : ''}" %>
+          </li>
+        <% end %>
+        <li class='nav-item ms-1'>
+          <%= link_to t('dbdoc.dynamic_tables_header'), dbdoc_engine.admin_db_design_dynamic_tables_path, class: "nav-link #{admin_nav_active?('db_design_dynamic_tables') ? 'active' : ''}" %>
+        </li>
+      </ul>
+
+      <!-- Right-aligned Controls -->
+      <div class='nav-controls ms-auto d-flex align-items-center'>
+  <!-- Back to Main Project Button (pill-shaped, left of home button) -->
+  <a href="/"
+     class="back-main-btn d-flex align-items-center justify-content-center fw-bold border-0 me-2"
+     title="<%= t('dbdoc.back_to_main_project') %>"
+     style="margin-right:10px;">
+    <%= t('dbdoc.back_to_main_project') %>
+  </a>
+
+  <!-- Home Button with Circle Background -->
+  <%= link_to dbdoc_engine.root_path, class: 'home-circle-btn d-flex align-items-center justify-content-center me-2', title: t('dbdoc.home') do %>
+    <i class='bi bi-house-door homebread'></i>
+  <% end %>
+
+  <!-- Language Toggle Button -->
+  <%= render 'dbdoc_engine/shared/language_button' %>
+
+        <!-- User Role Icon with Circle Background -->
+        <% if current_user %>
+          <div class='dropdown role-dropdown'>
+            <button class='d-flex align-items-center justify-content-center rounded-circle border-0 p-0 position-relative overflow-hidden role-circle-btn dropdown-toggle' type='button' id='userDropdown' data-bs-toggle='dropdown' aria-expanded='false'>
+              <!-- Blue background circle with chess image inside -->
+              <span class='right-avatar-img-bg d-flex align-items-center justify-content-center'>
+                <% if current_user.role == 'superadmin' %>
+                  <img src='/dbdoc_engine_assets/images/king_chess_head.png' alt='Superadmin' class='rounded-circle mt-2 right-avatar' />
+                <% elsif current_user.role == 'admin' %>
+                  <img src='/dbdoc_engine_assets/images/queen_chess_head.png' alt='Admin' class='rounded-circle mt-2 right-avatar' />
+                <% else %>
+                  <img src='/dbdoc_engine_assets/images/camel_chess_head.png' alt='User' class='rounded-circle mt-2 right-avatar' />
+                <% end %>
+              </span>
+            </button>
+            <ul class='dropdown-menu dropdown-menu-end' aria-labelledby='userDropdown'>
+              <li>
+                <%= button_to dbdoc_engine.logout_path, method: :delete, form: { data: { turbo: false } }, class: 'dropdown-item text-danger px-2 py-1 log-out-text' do %>
+                  <i class='bi bi-box-arrow-right me-1'></i>
+                  <%= t('dbdoc.logout') %>
+                <% end %>
+              </li>
+            </ul>
+          </div>
+        <% else %>
+          <div class='nav-item'>
+            <%= link_to dbdoc_engine.login_path, class: 'nav-link' do %>
+              <i class='bi bi-box-arrow-in-right me-1'></i><%= t('dbdoc.login') %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>

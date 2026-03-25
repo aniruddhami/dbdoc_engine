@@ -1,0 +1,25 @@
+<%# Table Groups - Edit Page. This view provides the UI for editing an existing table group %>
+<%# Page heading with icon %>
+<!-- Custom Styled Breadcrumbs -->
+  <div class='d-flex align-items-center mb-3 breadcrumb-container mt-4 ms-5'>
+    <a href='<%= dbdoc_engine.root_path %>' class='text-decoration-none text-muted'>
+      <small><i class='bi bi-house-door'></i></small>
+    </a>
+    <span class='slash'> / </span>
+    <a href="<%= dbdoc_engine.admin_dashboard_path(locale: I18n.locale) %>" class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.dashboardbread') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <a href='<%= dbdoc_engine.admin_db_design_table_groups_path %>' class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.tablegroups') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <small><span class='text-custom-primary fw-medium'><%= t('dbdoc.editgroup') %></span></small>
+  </div>
+<div class='d-flex justify-content-between align-items-center mb-4 ms-4'>
+  <h4 class='fw-bold mt-3 ms-4 mb-2 text-custom-primary'>
+    <i class='bi bi-pencil-square me-1 text-custom-primary'></i><%= t('dbdoc.edit_table_group_bold') %>
+  </h4>
+</div>
+<%# Render the form partial with the table group instance %>
+<%= render 'form', table_group: @table_group %>

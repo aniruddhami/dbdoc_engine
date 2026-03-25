@@ -1,0 +1,125 @@
+<div class='container-fluid mt-4 ps-5 pe-5'>
+  <!-- Custom Styled Breadcrumbs -->
+  <div class='d-flex align-items-center mb-3 breadcrumb-container'>
+    <a href='<%= dbdoc_engine.root_path %>' class='text-decoration-none text-muted'>
+      <i class='bi bi-house-door'></i>
+    </a>
+    <span class='slash'> / </span>
+    <a href="<%= dbdoc_engine.admin_dashboard_path(locale: I18n.locale) %>" class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.dashboardbread') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <a href='<%= dbdoc_engine.admin_db_design_dynamic_tables_path %>' class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.dynamic_tables_header') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <span class='text-custom-primary fw-medium'><small><%= @table.table_name %></small></span>
+  </div>
+
+  <!-- Table Information Accordion -->
+  <div class='accordion mb-4'>
+    <div class='accordion-item shadow-sm' data-controller="dbdoc-accordion">
+      <h2 class='accordion-header' id='headingTableInfo'>
+        <button
+          class='accordion-button collapsed'
+          type='button'
+          data-action='click->dbdoc-accordion#toggle'
+          data-dbdoc-accordion-target="button"
+          aria-expanded='false'
+          aria-controls='collapseTableInfo'>
+          <div class='d-flex justify-content-between align-items-center w-100'>
+            <div>
+              <i class='bi bi-table me-2 text-primary'></i>
+              <%= @table.table_name %>
+              <span class='ms-2 text-muted fs-6 fst-italic'>
+                <small>(<%= @table.physical_table_name %>)</small>
+              </span>
+            </div>
+          </div>
+        </button>
+      </h2>
+      <div
+        id='collapseTableInfo'
+        class='accordion-collapse collapse'
+        data-dbdoc-accordion-target="content"
+        aria-labelledby='headingTableInfo'>
+        <div class='accordion-body'>
+          <!-- Table details in card-like sections -->
+          <div class='row g-3'>
+            <!-- Table Group Section -->
+            <div class='col-md-6'>
+              <div class='p-3 border rounded h-100 bg-light bg-opacity-50'>
+                <h6 class='d-flex align-items-center text-primary mb-3'>
+                  <i class='bi bi-folder me-2'></i><%= t('dbdoc.table_group') %>
+                </h6>
+                <div class='d-flex align-items-center'>
+                  <% group = DbdocEngine::DbDesignTableGroupQueries.find_group_with_tables(@table.db_design_table_group_id) %>
+                  <span class='me-2 rounded-circle colour-circle'
+                        style='background-color: <%= group.group_color %>; width: 12px; height: 12px; display: inline-block;'></span>
+                  <span><%= group.group_name %></span>
+                </div>
+              </div>
+            </div>
+            <!-- User Information Section -->
+            <div class='col-md-6'>
+              <div class='p-3 border rounded h-100 bg-light bg-opacity-50'>
+                <h6 class='d-flex align-items-center text-primary mb-3'>
+                  <i class='bi bi-person-badge me-2'></i><%= t('dbdoc.user_information') %>
+                </h6>
+                <!-- Created By Information -->
+                <div class='d-flex align-items-center mb-2'>
+                  <div class='text-muted'>
+                    <i class='bi bi-person-add me-1'></i> <%= t('dbdoc.created_by') %>:
+                  </div>
+                  <div class='ms-2'>
+                    <%= @table.created_by %>
+                    <span class='text-muted ms-1'>
+                      (<%= l @table.created_at, format: :short %>)
+                    </span>
+                  </div>
+                </div>
+                <!-- Updated By Information -->
+                <div class='d-flex align-items-center'>
+                  <div class='text-muted mt-2'>
+                    <i class='bi bi-person-check me-1'></i> <%= t('dbdoc.updated_by') %>:
+                  </div>
+                  <div class='ms-2 mt-2'>
+                    <%= @table.updated_by %>
+                    <span class='text-muted ms-1'>
+                      (<%= l @table.updated_at, format: :short %>)
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Description Section -->
+            <div class='col-12'>
+              <div class='p-3 border rounded bg-light bg-opacity-50'>
+                <h6 class='d-flex align-items-center text-primary mb-3'>
+                  <i class='bi bi-info-circle me-2'></i><%= t('dbdoc.description') %>
+                </h6>
+                <div class=''>
+                  <%= @table.description.present? ?
+                        @table.description :
+                        content_tag(:span, 'No description provided', class: 'text-muted fst-italic') %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Footer with Export Button -->
+        <div class='accordion-footer px-4 py-3 d-flex justify-content-end border-top'>
+          <%= link_to dbdoc_engine.export_to_excel_admin_db_design_dynamic_table_path(@table, format: :xlsx),
+                      class: 'btn btn-outline-primary btn-sm px-3 shadow-sm',
+                      target: '_blank',
+                      data: { turbo: false } do %>
+            <i class='bi bi-file-excel me-2'></i><%= t('dbdoc.export_to_excel') %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <%= render 'table_columns', columns: @columns %>
+  <%= render 'recent_activity', recent_changelogs: @recent_changelogs %>
+</div>

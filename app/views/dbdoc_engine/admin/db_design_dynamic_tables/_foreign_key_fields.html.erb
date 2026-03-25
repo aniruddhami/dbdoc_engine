@@ -1,0 +1,51 @@
+<%# This partial renders the foreign key relationship fields with direct search functionality in dropdowns %>
+
+<% other_tables ||= [] %>
+
+<!-- Foreign Key Fields Wrapper (initially hidden) -->
+<div class='foreign-key-fields bg-light p-3 rounded border mb-3 hidden'>
+  <div class='row mb-3'>
+    <!-- Referenced Table Dropdown with Search -->
+    <div class='col-md-4' data-controller="select2" data-select2-placeholder-value="<%= t('dbdoc.select_table') %>">
+      <%= f.label :foreign_table_name, t('dbdoc.referenced_table'), class: 'form-label required-field' %>
+      <%= f.collection_select :foreign_table_name, other_tables, :table_name, :table_name,
+          { include_blank: t('dbdoc.select_table'), selected: f.object.foreign_table_name },
+          class: 'form-select foreign-table-dropdown',
+          data: {
+            select2_target: 'select',
+            action: 'change->column#loadColumns',
+            column_existing_foreign_table: f.object.foreign_table_name,
+            column_existing_foreign_column: f.object.foreign_column_name
+          } %>
+    </div>
+
+    <!-- Referenced Column Dropdown with Search -->
+    <div class='col-md-4' data-controller="select2" data-select2-placeholder-value="<%= t('dbdoc.select_column') %>">
+      <%= f.label :foreign_column_name, t('dbdoc.referenced_column'), class: 'form-label required-field' %>
+      <%= f.select :foreign_column_name, [],
+          { include_blank: t('dbdoc.select_column'), selected: f.object.foreign_column_name },
+          class: 'form-select foreign-column-dropdown',
+          data: {
+            select2_target: 'select'
+          } %>
+    </div>
+    
+    <!-- Relationship Type Dropdown -->
+    <div class='col-md-4' data-controller="select2" data-select2-placeholder-value="<%= t('dbdoc.select_relationship_type') %>">
+      <%= f.label :relationship_type, t('dbdoc.relationship_type'), class: 'form-label required-field' %>
+      <%= f.select :relationship_type, 
+          [
+            [t('dbdoc.one_to_one'), 'one_to_one'],
+            [t('dbdoc.one_to_many'), 'one_to_many'],
+            [t('dbdoc.many_to_one'), 'many_to_one'],
+            [t('dbdoc.many_to_many'), 'many_to_many']
+          ],
+          { include_blank: t('dbdoc.select_relationship_type'), selected: f.object.relationship_type },
+          class: 'form-select relationship-type-dropdown',
+          data: {
+            select2_target: 'select',
+            action: 'change->column#updateAccordionTitle'
+          } %>
+    </div>
+  </div>
+</div>

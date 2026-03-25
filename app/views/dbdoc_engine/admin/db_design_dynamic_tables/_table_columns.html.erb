@@ -1,0 +1,127 @@
+<!-- Columns Card -->
+<div class='card shadow mb-4'>
+  <div class='card-header bg-white d-flex justify-content-between align-items-center text-custom-primary'>
+    <h5 class='mb-0'>
+      <%= t('dbdoc.table_columns') %>
+      <span class='ms-2 badge text-custom-primary1 rounded-pill'><small><%= columns.count %></small></span>
+    </h5>
+    <div>
+      <div class='input-group'>
+        <span class='input-group-text bg-light'>
+          <i class='bi bi-search'></i>
+        </span>
+        <input type='text' class='form-control form-control-sm'
+               placeholder='<%= t('dbdoc.search_columns') %>'
+               data-controller='column-search'
+               data-action='input->column-search#filter'>
+      </div>
+    </div>
+  </div>
+  <div class='card-body p-0 mb-3'>
+    <div class='table-responsive'>
+      <table class='table mb-0'>
+        <thead class='table-light bg-light'>
+          <tr>
+            <th class='ps-3 text-center text-custom-secondary'>#</th>
+            <th class='text-custom-secondary'><small><%= t('dbdoc.column_name') %></small></th>
+            <th class='text-custom-secondary'><small><%= t('dbdoc.physical_name') %></small></th>
+            <th class='text-custom-secondary'><small><%= t('dbdoc.data_type') %></small></th>
+            <th class='text-custom-secondary'><small><%= t('dbdoc.decimal_precision') %></small></th>
+            <th class='text-custom-secondary' width="20%" ><small><%= t('dbdoc.constraints') %></small></th>
+            <th class='text-custom-secondary'><small><%= t('dbdoc.default_value') %></small></th>
+            <th class='text-custom-secondary'><small><%= t('dbdoc.sample_value') %></small></th>
+            <th class='text-custom-secondary'><small><%= t('dbdoc.description') %></small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if columns.empty? %>
+            <tr>
+              <td colspan='7' class='text-center py-4 text-muted'>
+                <i class='bi bi-exclamation-circle fs-3 d-block mb-2'></i>
+                <small><%= t('dbdoc.no_columns_defined') %></small>
+              </td>
+            </tr>
+          <% else %>
+            <% columns.each_with_index do |column, index| %>
+              <tr>
+                <td class='ps-3 text-center'><small><%= index + 1 %></small></td>
+                <td>
+                  <% if column.is_primary_key %>
+                    <span class='me-1 text-warning'><i class='bi bi-key-fill' title='Primary Key'></i></span>
+                  <% end %>
+                  <span class='<%= column.is_primary_key ? 'fw-bold' : '' %>'><small><%= column.column_name %></small></span>
+                </td>
+                <td><small><%= column.physical_column_name %></small></td>
+                <td>
+                  <small><%= column.data_type %>
+                    <% if column.length.present? %>
+                      (<%= column.length %>)
+                    <% end %></small>
+                </td>
+                <td>
+                  <% if column.decimal_precision.present? %>
+                    <small><%= column.decimal_precision %></small>
+                  <% else %>
+                    <small>-</small>
+                  <% end %> 
+                </td>
+                <td>
+                  <div class="d-flex flex-wrap align-items-start gap-1">
+                    <% if column.not_null %>
+                      <span class="badge bg-secondary small fw-normal"><small>NOT NULL</small></span>
+                    <% end %>
+                    <% if column.is_foreign_key %>
+                      <span class="badge bg-darkblue small fw-normal">
+                        <i class="bi bi-link"></i> <small>FK → <%= column.foreign_table_name %>.<%= column.foreign_column_name %></small>
+                      </span>
+                    <% end %>
+                    <% if column.is_candidate_key %>
+                      <span class="badge bg-orange small fw-normal"><i class="bi bi-key"></i> <small>Candidate</small></span>
+                    <% end %>
+                    <% if column.is_unique_key %>
+                      <span class="badge bg-yellow small fw-normal"><i class="bi bi-key"></i> <small>Unique</small></span>
+                    <% end %>
+                    <% if column.is_indexed %>
+                      <span class="badge bg-green text-dark small fw-normal"><i class="bi bi-search"></i> <small>Indexed</small></span>
+                    <% end %>
+                  </div>
+                </td>
+                <td>
+                  <% if column.default_value.present? %>
+                    <span class="badge bg-light text-dark small fw-normal">
+                      <small><%= column.default_value %></small>
+                    </span>
+                  <% else %>
+                    <small>-</small>
+                  <% end %>
+                </td>
+                <td>
+                  <% if column.sample_value.present? %>
+                    <span class="badge bg-light text-dark small fw-normal">
+                      <small><%= column.sample_value %></small>
+                    </span>
+                  <% else %>
+                    <small>-</small>
+                  <% end %>
+                </td>
+                <td>
+                  <div class='column-description truncate-by-width' title='<%= column.description %>'>
+                    <% if column.description.present? %>
+                      <small><%= column.description %></small>
+                    <% else %>
+                      <small>-</small>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class='d-flex justify-content-end mt-5 mx-3'>
+      <%= paginate columns, theme: 'dbdoc_engine' %>
+    </div>
+  </div>
+</div>

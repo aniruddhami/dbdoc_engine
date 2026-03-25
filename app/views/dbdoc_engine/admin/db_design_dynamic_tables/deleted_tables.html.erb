@@ -1,0 +1,95 @@
+<!-- Custom Styled Breadcrumbs -->
+  <div class='d-flex align-items-center mb-3 breadcrumb-container mt-4 ms-5'>
+    <a href='<%= dbdoc_engine.root_path %>' class='text-decoration-none text-muted'>
+      <small><i class='bi bi-house-door'></i></small>
+    </a>
+    <span class='slash'> / </span>
+    <a href="<%= dbdoc_engine.admin_dashboard_path(locale: I18n.locale) %>" class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.dashboardbread') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <a href='<%= dbdoc_engine.admin_db_design_dynamic_tables_path %>' class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.dynamic_tables_header') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <small><span class='text-custom-primary fw-medium'><%= t('dbdoc.deletedtables') %></span></small>
+  </div>
+<div class='container-fluid mt-4 ps-5 pe-5'>
+  <!-- Page Heading with Stats Summary -->
+  <div class='mb-4'>
+    <div class='d-flex justify-content-between align-items-center'>
+      <h4 class='fw-bold mb-0 text-custom-primary mb-4'>
+        <%= t('dbdoc.deleted_tables') %>
+      </h4>
+    </div>
+    <!-- Combined Search Filter and Action Button Section -->
+    <div class='row mb-3'>
+      <!-- Search and Filter Form -->
+      <div class='col-lg-8 col-md-7 col-sm-12 mb-2 mb-md-0'>
+        <small><%= form_with url: deleted_tables_admin_db_design_dynamic_tables_path, method: :get, data: { controller: 'auto-submit', turbo_frame: 'tables_results' } do |f| %>
+          <%= f.hidden_field :locale, value: I18n.locale %>
+          <div class='input-group shadow-sm'>
+            <!-- Search Icon -->
+            <span class='input-group-text bg-white border-end-0'>
+              <i class='bi bi-search text-muted'></i>
+            </span>
+
+            <!-- Search Field -->
+            <%= f.text_field :search, value: params[:search], class: 'form-control border-start-0', placeholder: t('dbdoc.search_admin'), data: { action: 'input->auto-submit#submit' } %>
+
+            <!-- Filter Icon -->
+            <span class='input-group-text bg-white border-start-0 border-end-0'>
+              <i class='bi bi-filter text-muted'></i>
+            </span>
+
+            <!-- Group Filter Dropdown -->
+            <%= f.select :group_filter,
+                        group_filter_options(@groups, params[:group_filter]),
+                        {},
+                        { class: 'form-select border-start-0', escape: false, data: { action: 'change->auto-submit#submit' } } %>
+
+            <!-- Clear Filter Button -->
+            <% if params[:search].present? || params[:group_filter].present? %>
+              <%= link_to dbdoc_engine.deleted_tables_admin_db_design_dynamic_tables_path, class: 'btn btn-outline-secondary' do %>
+                <i class='bi bi-x-circle'></i><%= t('dbdoc.clear') %>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %></small>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class='col-lg-4 col-md-5 col-sm-12 d-flex justify-content-md-end justify-content-sm-start mt-2 mt-md-0'>
+        <!-- Show Active Tables Button -->
+        <small><%= link_to dbdoc_engine.admin_db_design_dynamic_tables_path, class: 'btn btn-outline-primary shadow-sm d-flex align-items-center' do %>
+          <i class='bi bi-eye-fill me-2'></i><span class="d-none d-sm-inline"><small><%= t('dbdoc.show_active') %></span></small>
+        <% end %></small>
+      </div>
+    </div>
+
+    <!-- Deleted Tables Turbo Frame -->
+    <%= turbo_frame_tag 'tables_results' do %>
+      <% if @tables.empty? %>
+        <!-- No Tables Message -->
+        <div class='text-center py-5'>
+          <i class='bi bi-trash fs-1 text-muted mb-3'></i>
+          <h5 class='text-muted'><%= t('dbdoc.no_deleted_tables_found') %></h5>
+
+          <% if params[:search].present? || params[:group_filter].present? %>
+            <!-- If filters applied and nothing found -->
+            <small><p class='text-muted'>
+              <%= t('dbdoc.try_different_criteria') %>
+              <%= link_to t('dbdoc.view_all_deleted_tables'), dbdoc_engine.deleted_tables_admin_db_design_dynamic_tables_path %>
+            </p></small>
+          <% else %>
+            <!-- If no deleted tables exist -->
+            <small><p class='text-muted'><%= t('dbdoc.no_tables_have_been_deleted') %></p></small>
+          <% end %>
+        </div>
+      <% else %>
+        <!-- Render Deleted Tables Partial -->
+        <%= render 'deleted_table_index', tables: @tables %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

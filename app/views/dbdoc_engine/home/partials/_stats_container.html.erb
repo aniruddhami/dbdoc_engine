@@ -1,0 +1,46 @@
+<div class='d-flex align-items-center flex-wrap justify-content-start gap-3 mb-4 p-0 stats-container'>
+  <%# Tables Statistics %>
+  <div class='d-flex align-items-center justify-content-start rounded-1 stats-item'>
+    <div class='stats-item-icon tables'>
+      <%# Displays an icon representing database tables %>
+      <%= image_tag 'dbdoc_engine/table_dbdocs.svg', alt: 'Tables', width: 40, height: 40 %>
+    </div>
+    <div class='stats-item-content'>
+      <span class='stats-item-count' data-ecommerce-target='tablesCount'>
+        <%= dynamic_table_count %>
+      </span>
+      <%# Label for the tables count %>
+      <small class='stats-item-label'><%= t('dbdoc.tables') %></small>
+    </div>
+  </div>
+  <%# Fields Statistics %>
+  <div class='d-flex align-items-center justify-content-start rounded-1 stats-item'>
+    <div class='stats-item-icon fields'>
+      <%# Displays an icon representing database fields/columns %>
+      <%= image_tag 'dbdoc_engine/column_stats_dbdocs.svg', alt: 'Fields', width: 40, height: 40 %>
+    </div>
+    <div class='stats-item-content'>
+      <%# Displays the total count of dynamically created tables %>
+      <span class='stats-item-count' data-ecommerce-target='fieldsCount'>
+        <%= dynamic_column_count %>
+      </span>
+      <%# Label for the fields count %>
+      <small class='stats-item-label'><%= t('dbdoc.fields') %></small>
+    </div>
+  </div>
+  <%# Updates Statistics %>
+  <div class='d-flex align-items-center justify-content-start rounded-1 stats-item'>
+    <div class='stats-item-icon updates'>
+      <%# Displays an icon representing database updates/changelog %>
+      <%= image_tag 'dbdoc_engine/update_stats_dbdocs.svg', alt: 'Updates', width: 40, height: 40 %>
+    </div>
+    <div class='stats-item-content'>
+      <%# Displays the total count of changelog entries (updates) %>
+      <span class='stats-item-count'>
+        <%= changelog_count %>
+      </span>
+      <%# Label for the updates count %>
+      <small class='stats-item-label'><%= t('dbdoc.updates') %></small>
+    </div>
+  </div>
+</div>

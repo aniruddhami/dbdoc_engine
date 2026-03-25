@@ -1,0 +1,149 @@
+/* app/assets/stylesheets/dbdoc_engine/schema_diagram.css */
+
+.mermaid-diagram-container {
+    width: 100%;
+    min-height: 500px;
+    background: white;
+  }
+  
+  .mermaid-diagram-container svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .er.entityLabel {
+    font-size: 10px !important;
+    fill: #474444 !important;
+  }
+  
+  /* Tooltip Styling */
+  #column-tooltip {
+    background: white !important;
+    color: #5366A0 !important;
+    border: 1px solid #5366A0 !important;
+    box-shadow: 0 4px 8px rgba(0, 102, 204, 0.2) !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    max-width: 300px !important;
+    z-index: 1000 !important;
+    pointer-events: none !important;
+  }
+  
+  /* Style the tooltip content */
+  #column-tooltip .fw-bold {
+    color: #004499 !important;
+    border-bottom: 1px solid #e6f2ff;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+  
+  #column-tooltip strong {
+    color: #004499 !important;
+  }
+  
+  #column-tooltip .fst-italic {
+    color: #5366A0 !important;
+    opacity: 0.8;
+  }
+  .head-schema{
+    background-color: transparent;
+    border-bottom: none;
+    font-size: 16px;
+    color: #5366A0;
+  }
+  .dropdown-schema{
+    font-size: 13px !important;
+    color: #666C79 !important;
+    width: 61%;
+  }
+  .lable-schema{
+    font-size: 14px;
+    color: #5366A0;
+    font-weight: bold;
+  }
+  .bottom-schema{
+    background-color: transparent;
+    border-bottom: none;
+    font-size: 14px;
+    color: #666C79;
+  }
+  .diagram-btn {
+    background-color: #E7E8EA;
+    color: #5366A0;
+    border: none;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  
+  .diagram-btn:hover {
+    background-color: #5366A0;
+    color: white;
+  }
+  
+  /* Highlight edge and arrow on hover */
+  .edge.highlighted path,
+  .edge.highlighted polygon,
+  .edge.highlighted polyline {
+    stroke-width: 2.5 !important;
+    filter: url(#glow);
+  }
+  
+  /* Animate "blood vessel" effect on the edge */
+  .animated path,
+  .animated polyline {
+    stroke-dasharray: 12 8;
+    stroke-dashoffset: 0;
+    animation: blood-flow 2.2s linear infinite;
+  }
+  
+  @keyframes blood-flow {
+    to {
+      stroke-dashoffset: -40;
+    }
+  }
+  
+  /* Highlight column row */
+  .column-highlight {
+    transition: fill 0.2s, filter 0.2s;
+    fill: #e6f2ff !important;
+    filter: drop-shadow(0 0 6px #6ec6ff);
+  }
+  /* Bold border for hovered table */
+  .table-hover-highlight > table {
+    border-width: 4px !important;
+    border-style: solid !important;
+    box-shadow: none !important;
+  }
+  /* Table hover highlighting - bold border with same color */
+  .table-hover-highlight > rect,
+  .table-hover-highlight > polygon {
+    stroke-width: 3px !important;
+    transition: stroke-width 0.2s ease !important;
+  }
+  
+  /* For HTML table elements within SVG */
+  .table-hover-highlight table {
+    border-width: 3px !important;
+    transition: border-width 0.2s ease !important;
+  }
+  
+  /* Alternative approach - target the main table border specifically */
+  g.node.table-hover-highlight > polygon,
+  g.node.table-hover-highlight > rect {
+    stroke-width: 4px !important;
+    transition: stroke-width 0.2s ease !important;
+  }
+  #schema-diagram svg {
+    width: 100%;
+    max-height: 75vh; /* or whatever max height you want */
+    height: auto;
+    overflow: visible;
+  }
+  

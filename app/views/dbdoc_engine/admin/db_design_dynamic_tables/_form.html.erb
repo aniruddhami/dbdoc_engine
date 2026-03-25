@@ -1,0 +1,75 @@
+<%# This is the main form for creating and editing tables. It includes form validation controller and nested fields for columns %>
+
+<!-- Table Form Start -->
+<%= form_with(
+  model: [:admin, table],
+  local: true,
+  class: 'needs-validation ps-5 pe-5 pt-4 bg-white rounded',
+  data: {
+    controller: 'table-validation',
+    action: 'submit->table-validation#validate',
+    table_validation_existing_tables_value: existing_tables.to_json
+  }
+) do |f| %>
+
+  <!-- Table Information Partial -->
+  <%= render 'table_information', f: f, table: table %>
+
+  <!-- Columns Section Card -->
+  <div class='card mb-4 shadow'>
+    <div class='card-header bg-light d-flex justify-content-between align-items-center'>
+      <!-- Section Heading -->
+      <h3 class='mb-0 fs-5'><%= t('dbdoc.columns') %></h3>
+    </div>
+
+    <!-- Columns Section Body -->
+    <div class='card-body'>
+      <div data-controller="column">
+
+        <!-- Column Toolbar: Add Button & Search -->
+        <div class="mb-3 d-flex">
+          <!-- Add Column Button -->
+          <button type="button" class='btn btn-primary' data-action="column#add">
+            <i class="bi bi-plus-circle me-1"></i><%= t('dbdoc.add_column') %>
+          </button>
+
+          <!-- Column Search Input -->
+          <div class="ms-2 flex-grow-1">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="<%= t('dbdoc.search_columns') %>"
+                data-column-target="searchInput"
+                data-action="input->column#filterColumns">
+            </div>
+          </div>
+        </div>
+
+        <!-- Columns List Container -->
+        <div id="columns" data-column-target="columns" class='columns-container'>
+          <% if table.persisted? && table.db_design_dynamic_columns.any? %>
+            <!-- Render Existing Columns in Edit Mode -->
+            <%= f.fields_for :db_design_dynamic_columns do |column_form| %>
+              <%= render "column_fields", f: column_form, other_tables: other_tables %>
+            <% end %>
+          <% else %>
+            <!-- Message When No Columns Exist -->
+            <div class="alert alert-info mb-4">
+              <%= t('dbdoc.column_note') %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Action Buttons -->
+  <div class="d-flex justify-content-end p-3 fixed-bottom">
+    <%= f.submit t('dbdoc.save_table'), class: 'btn btn-success btn-sm px-4' %>
+    <%= link_to t('dbdoc.back'), dbdoc_engine.admin_db_design_dynamic_tables_path, class: 'btn btn-secondary btn-sm shadow ms-2' %>
+  </div>
+
+<% end %>
+<!-- Table Form End -->

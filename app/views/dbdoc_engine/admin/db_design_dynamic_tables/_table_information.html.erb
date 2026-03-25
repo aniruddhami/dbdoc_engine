@@ -1,0 +1,99 @@
+<%# This partial renders the basic table information form section Including table name, physical name, group, description, etc.%>
+<div class='card mb-4 shadow'>
+  <div class='card-header bg-light '>
+    <h3 class='mb-0 fs-5'><%= t('dbdoc.table_information') %></h3>
+  </div>
+  <div class='card-body'>
+    <%# Table name field %>
+    <div class='row mb-3'>
+      <div class='col-md-3' id='table_table_name'>
+        <%= f.label :table_name, t('dbdoc.table_name'), class: 'form-label fw-semibold required-field' %>
+      </div>
+      <div class='col-md-9'>
+        <%= f.text_field :table_name,
+            class: "form-control #{'is-invalid' if table.errors[:table_name].any?}" %>
+        <% if table.errors[:table_name].any? %>
+          <div class='invalid-feedback d-block'>
+            <%= table.errors[:table_name].first %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <%# Physical table name field - used in database schema %>
+    <div class='row mb-3'>
+      <div class='col-md-3' id='table_physical_table_name'>
+        <%= f.label :physical_table_name, t('dbdoc.physical_table_name'), class: 'form-label fw-semibold required-field' %>
+      </div>
+      <div class='col-md-9'>
+        <%= f.text_field :physical_table_name,
+            class: "form-control #{'is-invalid' if table.errors[:physical_table_name].any?}" %>
+      </div>
+    </div>
+    <%# Table group dropdown for categorizing tables %>
+    <div class='row mb-3'>
+      <div class='col-md-3' id='table_db_design_table_group_id'>
+        <%= f.label :db_design_table_group_id, t('dbdoc.table_group'), class: 'form-label fw-semibold required-field' %>
+      </div>
+      <div class='col-md-9'>
+        <div data-controller="select2" class="<%= 'is-invalid-select2' if table.errors[:db_design_table_group_id].any? %>">
+          <%= f.collection_select :db_design_table_group_id,
+              DbdocEngine::DbDesignTableGroupQueries.all_groups_for_selection, :id, :group_name,
+              { prompt: t('dbdoc.select_table_group') },
+              {
+                class: "form-select taller-select2 #{'is-invalid' if table.errors[:db_design_table_group_id].any?}",
+                data: {
+                  select2_target: "select",
+                  select2_placeholder_value: t('dbdoc.select_table_group')
+                }
+              } %>
+        </div>
+      </div>
+    </div>
+    <%# Table description textarea %>
+    <div class='row mb-3'>
+      <div class='col-md-3'>
+        <%= f.label :description, t('dbdoc.description'), class: 'form-label fw-semibold' %>
+      </div>
+      <div class='col-md-9'>
+        <%= f.text_area :description,
+            class: "form-control #{'is-invalid' if table.errors[:description].any?}",
+            rows: 3 %>
+        <% if table.errors[:description].any? %>
+          <div class='invalid-feedback d-block'>
+            <%= table.errors[:description].first %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <%# Created by field for tracking purposes %>
+    <div class='row mb-3'>
+      <div class='col-md-3' id='table_created_by'>
+        <%= f.label :created_by, t('dbdoc.created_by'), class: 'form-label fw-semibold required-field' %>
+      </div>
+        <div class='col-md-9'>
+          <%= f.text_field :created_by, 
+            class: "form-control #{'is-invalid' if table.errors[:created_by].any?}",
+            data: { table_validation_target: "createdBy" } %>
+        </div>
+      </div>     
+      <%# Updated by field - Only show when editing an existing record %>
+      <% if table.persisted? %>
+        <div class='row mb-3'>  
+          <div class='col-md-3' id='table_updated_by'>
+            <%= f.label :updated_by, t('dbdoc.updated_by'), class: 'form-label fw-semibold required-field' %>
+          </div>
+          <div class='col-md-9'>
+            <%= f.text_field :updated_by,
+                value: "", 
+                class: "form-control #{'is-invalid' if table.errors[:updated_by].any?}",
+                data: { table_validation_target: "updatedBy" } %>
+          </div>
+        </div>
+      <% else %>
+        <%# Add a hidden field for updated_by when creating a new record %>
+        <%= f.hidden_field :updated_by, 
+            value: f.object.created_by,
+            data: { table_validation_target: "updatedBy" } %>
+      <% end %>
+  </div>
+</div>

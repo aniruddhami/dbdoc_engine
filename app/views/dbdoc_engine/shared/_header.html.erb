@@ -1,0 +1,94 @@
+<div class='w-100 header pe-4'>
+  <!-- Top Strip -->
+  <div class='d-flex justify-content-between align-items-center py-1 px-3 ms-3 mt-2 top-strip'>
+    <div class='d-flex align-items-center left-section'>
+      <div class='d-flex flex-column'>
+        <!-- Project Title and Subtitle -->
+        <h3 class='fs-4 fw-bold retail-database m-0'><%= t('dbdoc.dbdocs') %></h3>
+        <span class='fw-bold database-documentation'><small><%= t('dbdoc.databaseproject') %><small></span>
+      </div>
+    </div>
+    <div class='d-flex align-items-center right-section'>
+    <!-- Home Button (circular, left of language button) -->
+    <a href="/"
+    class="back-main-btn d-flex align-items-center justify-content-center fw-bold border-0 me-2"
+    title="<%= t('dbdoc.back_to_main_project') %>"
+    style="margin-right:10px;">
+    <%= t('dbdoc.back_to_main_project') %>
+    </a>
+
+    <!-- Language Toggle Button -->
+    <%= render 'dbdoc_engine/shared/language_button' %>
+
+    <% if current_user.admin_or_higher? %>
+      <!-- Admin Button: Always circular with gear-person icon -->
+      <%= link_to(user_signed_in? ? dbdoc_engine.admin_dashboard_path : dbdoc_engine.login_path,
+        class: 'admin-circle-btn d-flex align-items-center justify-content-center rounded-circle border-0 p-0 me-2',
+        title: t('dbdoc.admin')) do %>
+        <i class='bi bi-person-fill-gear'></i>
+      <% end %>
+    <% end %>    
+
+      <!-- User Role Icon with Dropdown for Logout (only if logged in) -->
+      <% if user_signed_in? %>
+        <div class='dropdown role-dropdown'>
+          <button class='d-flex align-items-center justify-content-center rounded-circle border-0 p-0 position-relative overflow-hidden role-circle-btn dropdown-toggle' type='button' id='userDropdown' data-bs-toggle='dropdown' aria-expanded='false'>
+            <!-- Blue background circle remains, but icon is now an image -->
+            <span class='right-avatar-img-bg d-flex align-items-center justify-content-center'>
+              <% if current_user.role == 'superadmin' %>
+                <img src='/dbdoc_engine_assets/images/king_chess_head.png' alt='Superadmin' class='rounded-circle mt-2 right-avatar' />
+              <% elsif current_user.role == 'admin' %>
+                <img src='/dbdoc_engine_assets/images/queen_chess_head.png' alt='Admin' class='rounded-circle mt-2 right-avatar' />
+              <% else %>
+                <img src='/dbdoc_engine_assets/images/camel_chess_head.png' alt='User' class='rounded-circle mt-2 right-avatar' />
+              <% end %>
+            </span>
+          </button>
+          <ul class='dropdown-menu dropdown-menu-end' aria-labelledby='userDropdown'>
+              <li>
+                <%= button_to dbdoc_engine.logout_path, method: :delete, form: { data: { turbo: false } }, class: 'dropdown-item text-danger px-2 py-1 log-out-text' do %>
+                  <i class='bi bi-box-arrow-right me-1'></i>
+                  <%= t('dbdoc.logout') %>
+                <% end %>
+              </li>
+            </ul>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Bottom Strip with Navigation Buttons -->
+  <div data-controller='active-button'>
+    <div class='container-fluid buttonsinheader'>
+      <div class='row align-items-center'>
+        <div class='withback col d-flex justify-content-between align-items-center mb-2 ms-3 mt-2 pe-3'>
+          <!-- Left side buttons -->
+          <div class='d-flex gap-1 middle-buttons'>
+            <!-- Wiki Button -->
+            <%= link_to dbdoc_engine.root_path, class: 'd-flex align-items-center fw-bold btn px-3 py-2 rounded-3 nav-button wiki-button' do %>
+              <%= image_tag 'dbdoc_engine/wiki.svg', alt: 'Wiki', class: 'me-2 button-icon' %>
+              <%= t('dbdoc.wiki') %>
+            <% end %>
+            <%= link_to dbdoc_engine.schema_diagram_path, class: 'd-flex align-items-center fw-bold btn px-3 py-2 rounded-3 nav-button diagram-button' do %>
+              <%= image_tag 'dbdoc_engine/diagram.svg', alt: 'Diagram', class: 'me-2 button-icon' %>
+              <%= t('dbdoc.diagram') %>
+            <% end %>
+            <!-- Changelog Button -->
+            <%= link_to dbdoc_engine.changelogs_path, class: 'd-flex align-items-center fw-bold btn px-3 py-2 rounded-3 nav-button changelog-button text-decoration-none' do %>
+              <%= image_tag 'dbdoc_engine/changelog.svg', alt: 'Changelog', class: 'me-2 button-icon' %>
+              <%= t('dbdoc.changelog') %>
+            <% end %>
+          </div>
+          <!-- Back Button (right-aligned) -->
+          <%
+=begin%>
+          <%= link_to :back, class: 'btn admin-style-button back-button' do %>
+            <i class='bi bi-arrow-left'></i> <%= t('dbdoc.back_header') %>
+          <% end %>
+<%
+=end%>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

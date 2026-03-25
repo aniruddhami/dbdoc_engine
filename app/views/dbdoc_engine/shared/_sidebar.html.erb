@@ -1,0 +1,128 @@
+<div id='sidebar' class='sidebar position-relative vh-100 overflow-hidden transition-all'
+     data-controller='sidebar'
+     data-sidebar-target='sidebar'
+     data-arrow-down-path='<%= asset_path('dbdoc_engine/arrowdown.svg') %>'
+     data-arrow-horizontal-path='<%= asset_path('dbdoc_engine/arrowhorizontal.svg') %>'
+     data-current-path='<%= request.path %>'>
+  <!-- Sidebar content container with vertical scrolling -->
+  <div class='sidebar-content bg-transparent p-3 w-100 vh-100 overflow-auto'>
+    <!-- Sidebar Header with logo and title -->
+   
+    <div class='sidebar-header mb-4 d-flex align-items-center'>
+      <img src='/dbdoc_engine_assets/images/dblogo.svg' alt='Database Logo' class='logodb'>
+      <div class='ms-2 text-container'>
+          <a href="/dbdoc" class="text-decoration-none"><div class='title text-white fs-6 fw-bold'><%= t('dbdoc.dbdocs') %></div></a>
+      </div>
+    </div>
+
+    <!-- Search Bar with icon and input field -->
+    <div class='search-container rounded-2 mb-2 d-flex align-items-center'>
+      <%= image_tag 'dbdoc_engine/search.svg', alt: 'Search Icon' %>
+      <input type='text' id='searchInput' placeholder='<%= t('dbdoc.search') %>'
+             data-action='input->sidebar#search'
+             data-sidebar-target='searchInput'>
+    </div>
+
+    <!-- Group By Control with toggle functionality -->
+    <div class='group-by-container border-0 rounded-2 mb-3 p-2 px-3 d-flex align-items-center justify-content-between'>
+      <%= image_tag 'dbdoc_engine/group_bu.svg', alt: 'Group By Icon' %>
+      <span class='text-white flex-grow-1 groupby-text'><%= t('dbdoc.groupby') %></span>
+      <button class='border-0 p-0 bg-transparent border-0 p-0 d-flex align-items-center' id='toggle-groups' data-action='click->sidebar#toggleGroupList'>
+        <%= image_tag 'dbdoc_engine/double_arrow.svg', alt: 'Expand/Collapse Icon' %>
+      </button>
+    </div>
+
+    <!-- Database Categories Title -->
+    <div class='fw-semibold fs-6 mt-3 mb-3 database-categories-title'>
+      <%= t('dbdoc.databasecategories') %>
+    </div>
+
+    <!-- Group List Container - Main navigation hierarchy -->
+    <div id='groupList' data-sidebar-target='groupList'>
+      <% groups.each do |group| %>
+        <div class='group' data-group-id='<%= group.id %>'>
+          <div class='group-row'>
+            <!-- Group Toggle Button with color-coded arrow -->
+            <button class='border-0 bg-transparent d-inline-flex align-items-center p-1 group-toggle' data-action='click->sidebar#toggleGroup'>
+              <svg fill='<%= group.group_color %>' viewBox='0 0 64 64' height='10' width='10'
+                   xmlns='http://www.w3.org/2000/svg' alt='Expand' class='arrow-image'>
+                <path d='M52.666 28.5385C55.3327 30.0718 55.3327 33.9302 52.666 35.4718L17.9993 55.4635C15.341 56.9968 11.9993 55.0802 11.9993 51.9968V12.0052C11.9993 8.93018 15.3327 7.00518 17.9993 8.53852L52.666 28.5385Z'
+                      fill='<%= group.group_color %>'></path>
+              </svg>
+            </button>
+
+            <!-- Group Heading Text - Clickable for navigation -->
+            <span class='group-text group-heading' data-action='click->sidebar#navigateToGroup'>
+              <%= group.group_name %>
+            </span>
+          </div>
+
+          <!-- Table List Container - Initially Hidden -->
+          <div class='table-list hidden'>
+            <% group.db_design_dynamic_tables.each do |table| %>
+              <div class='ps-3 my-1 db-table' data-table-id='<%= table.id %>'>
+                <div class='table-row'>
+
+                  <!-- Table Toggle Button with matching group color -->
+                  <button class='border-0 bg-transparent d-inline-flex align-items-center p-1 group-toggle table-toggle' data-action='click->sidebar#toggleTable'>
+                    <svg fill='<%= group.group_color %>' viewBox='0 0 64 64' height='10' width='10'
+                         xmlns='http://www.w3.org/2000/svg' alt='Expand' class='arrow-image'>
+                      <path d='M52.666 28.5385C55.3327 30.0718 55.3327 33.9302 52.666 35.4718L17.9993 55.4635C15.341 56.9968 11.9993 55.0802 11.9993 51.9968V12.0052C11.9993 8.93018 15.3327 7.00518 17.9993 8.53852L52.666 28.5385Z'
+                            fill='<%= group.group_color %>'></path>
+                    </svg>
+                  </button>
+
+                  <!-- Table Name - Clickable for navigation -->
+                  <span class='table-name group-text'
+                        data-original-table-name='<%= table.table_name %>'
+                        data-physical-table-name='<%= table.physical_table_name %>'
+                        data-action='click->sidebar#navigateToTable'>
+                    <%= table.table_name %>
+                  </span>
+                </div>
+
+                <!-- Column List Container - Initially Hidden -->
+                <div class='column-list hidden'>
+                  <% table.db_design_dynamic_columns.each do |column| %>
+                    <div class='column'>
+                      <div class='column-row'>
+
+                        <!-- Column Icon with matching group color -->
+                        <svg viewBox='0 0 12 10' height='10' width='12'
+                             xmlns='http://www.w3.org/2000/svg' class='dbdocs-icon'>
+                          <path fill-rule='evenodd' clip-rule='evenodd'
+                                d='M9.43182 0.909091H1.81818C1.3161 0.909091 0.909091 1.3161 0.909091 1.81818V8.18182C0.909091 8.6839 1.3161 9.09091 1.81818 9.09091H9.43182C9.9339 9.09091 10.3409 8.6839 10.3409 8.18182V1.81818C10.3409 1.3161 9.9339 0.909091 9.43182 0.909091ZM1.81818 0C0.814028 0 0 0.814028 0 1.81818V8.18182C0 9.18597 0.814028 10 1.81818 10H9.43182C10.436 10 11.25 9.18597 11.25 8.18182V1.81818C11.25 0.814028 10.436 0 9.43182 0H1.81818Z'
+                                fill='<%= group.group_color %>' />
+                          <path d='M0 1.81818C0 0.814028 0.814028 0 1.81818 0H9.43182C10.436 0 11.25 0.814028 11.25 1.81818V2.5H0V1.81818Z'
+                                fill='<%= group.group_color %>' />
+                          <rect x='2.99994' y='2.5' width='2.22222' height='6.58889'
+                                fill='<%= group.group_color %>' />
+                        </svg>
+
+                        <!-- Column Name with metadata -->
+                        <span class='column-name group-text'
+                              data-original-column-name='<%= column.column_name %>'
+                              data-physical-column-name='<%= column.physical_column_name %>'
+                              data-data-type='<%= column.data_type %>'>
+                          <%= column.column_name %>
+                        </span>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Sidebar Resizer with Toggle Button -->
+  <div class='position-absolute top-0 end-0 sidebar-resizer' data-sidebar-target='resizer'>
+    <button id='toggleSidebar' class='position-absolute top-50 end-0 d-flex align-items-center justify-content-center border-0 p-0 sidebar-toggle-button' data-sidebar-target='toggleButton'
+            data-action='click->sidebar#toggleSidebar'>
+      <%= image_tag 'dbdoc_engine/arrowleft.svg', alt: 'Toggle Sidebar' %>
+    </button>
+  </div>
+</div>

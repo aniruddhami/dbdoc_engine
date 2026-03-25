@@ -1,0 +1,159 @@
+<%# Dashboard %>
+<div class='dashboard-container'>
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h1 class='fw-bold dashboard-title mb-0'><%= t('dbdoc.dashboard') %></h1>
+    <span class="text-muted" style="font-size:13px;"><%= Time.current.strftime("%A, %B %d, %Y") %></span>
+  </div>
+
+  <%# Top Stats Row %>
+  <div class='dashboard-stats-row'>
+    <div class='stat-card stat-profile'>
+      <div class='stat-icon-wrap stat-icon-profile'>
+        <% if current_user.role == 'superadmin' %>
+          <img src='/dbdoc_engine_assets/images/king_chess_head.png' alt='Superadmin' class='stat-avatar' />
+        <% elsif current_user.role == 'admin' %>
+          <img src='/dbdoc_engine_assets/images/queen_chess_head.png' alt='Admin' class='stat-avatar' />
+        <% else %>
+          <img src='/dbdoc_engine_assets/images/camel_chess_head.png' alt='User' class='stat-avatar' />
+        <% end %>
+      </div>
+      <div class='stat-info'>
+        <span class='stat-label'><%= t('dbdoc.accountprofile') %></span>
+        <span class='stat-value stat-value-sm'>
+          <%= case current_user.role
+              when 'superadmin' then t('dbdoc.superadmin')
+              when 'admin' then t('dbdoc.admin')
+              else t('dbdoc.user')
+              end %>
+        </span>
+      </div>
+    </div>
+
+    <div class='stat-card'>
+      <div class='stat-icon-wrap stat-icon-groups'><i class="bi bi-collection"></i></div>
+      <div class='stat-info'>
+        <span class='stat-label'><%= t('dbdoc.groupsdash') %></span>
+        <span class='stat-value'><%= @groups_count %></span>
+      </div>
+    </div>
+
+    <div class='stat-card'>
+      <div class='stat-icon-wrap stat-icon-tables'><i class="bi bi-table"></i></div>
+      <div class='stat-info'>
+        <span class='stat-label'><%= t('dbdoc.tablesdash') %></span>
+        <span class='stat-value'><%= @tables_count %></span>
+      </div>
+    </div>
+
+    <div class='stat-card'>
+      <div class='stat-icon-wrap stat-icon-columns'><i class="bi bi-layout-three-columns"></i></div>
+      <div class='stat-info'>
+        <span class='stat-label'><%= t('dbdoc.columnsdash') %></span>
+        <span class='stat-value'><%= @columns_count %></span>
+      </div>
+    </div>
+  </div>
+
+  <%# Action Cards Row %>
+  <div class='dashboard-action-row'>
+    <%= link_to dbdoc_engine.export_all_to_excel_admin_db_design_dynamic_tables_path(format: :xlsx),
+          target: '_blank', data: { turbo: false }, class: 'action-card action-card-excel text-decoration-none' do %>
+      <div class='action-card-icon'><i class="bi bi-file-earmark-spreadsheet"></i></div>
+      <div class='action-card-body'>
+        <span class='action-card-title'><%= t('dbdoc.downloadexceldash') %></span>
+        <span class='action-card-sub'><%= t('dbdoc.alltables') %></span>
+      </div>
+    <% end %>
+
+    <div class="action-card" data-controller="import-export" data-import-export-base-path-value="<%= dbdoc_engine.root_path.chomp('/') %>">
+      <div class='action-card-icon action-icon-json'><i class="bi bi-filetype-json"></i></div>
+      <div class='action-card-body'>
+        <span class='action-card-title'><%= t('dbdoc.export_import') %></span>
+        <div class='d-flex gap-2 mt-1'>
+          <button data-action="click->import-export#export" class="btn btn-sm action-btn action-btn-export" type="button">
+            <i class="bi bi-box-arrow-up me-1"></i><%= t('dbdoc.export') %>
+          </button>
+          <button data-action="click->import-export#showImport" class="btn btn-sm action-btn action-btn-import" type="button">
+            <i class="bi bi-box-arrow-in-down me-1"></i><%= t('dbdoc.import') %>
+          </button>
+        </div>
+      </div>
+      <div data-import-export-target="dropZone"
+        data-action="dragover->import-export#handleDragOver dragleave->import-export#handleDragLeave drop->import-export#handleDrop"
+        class="drop-zone">
+        <p class="mb-1"><i class="bi bi-cloud-arrow-up me-1"></i><%= t('dbdoc.drop_file_here') %>
+          <label for="import-json-file" class="drop-zone-link"><%= t('dbdoc.click_to_select') %></label>
+        </p>
+        <input type="file" id="import-json-file" data-import-export-target="fileInput" accept=".json" style="display:none;" data-action="change->import-export#handleFileChange">
+      </div>
+    </div>
+
+    <div class="action-card" data-controller="import-export" data-import-export-base-path-value="<%= dbdoc_engine.root_path.chomp('/') %>">
+      <div class='action-card-icon action-icon-schema'><i class="bi bi-database-gear"></i></div>
+      <div class='action-card-body'>
+        <span class='action-card-title'><%= t('dbdoc.import_schema') %></span>
+        <div class='d-flex gap-2 mt-1'>
+          <button data-action="click->import-export#importProjectSchema" class="btn btn-sm action-btn action-btn-schema" type="button">
+            <i class="bi bi-database-down me-1"></i><%= t('dbdoc.import_project_schema') %>
+          </button>
+          <button data-action="click->import-export#showSchemaUpload" class="btn btn-sm action-btn action-btn-upload" type="button">
+            <i class="bi bi-upload me-1"></i><%= t('dbdoc.upload_schema_file') %>
+          </button>
+        </div>
+      </div>
+      <div data-import-export-target="schemaDropZone"
+        data-action="dragover->import-export#handleDragOver dragleave->import-export#handleDragLeave drop->import-export#handleSchemaDrop"
+        class="drop-zone">
+        <p class="mb-1"><i class="bi bi-cloud-arrow-up me-1"></i><%= t('dbdoc.drop_schema_here') %>
+          <label for="import-schema-file" class="drop-zone-link"><%= t('dbdoc.click_to_select') %></label>
+        </p>
+        <input type="file" id="import-schema-file" data-import-export-target="schemaFileInput" accept=".rb" style="display:none;" data-action="change->import-export#handleSchemaFileChange">
+      </div>
+    </div>
+  </div>
+
+  <%# Main Content: Activity + Chart %>
+  <div class='dashboard-main-row'>
+    <div class='dashboard-table-section'>
+      <div class='d-flex align-items-center justify-content-between mb-3'>
+        <div class='dashboard-section-title mb-0'><i class="bi bi-clock-history me-2"></i><%= t('dbdoc.recentactivity') %></div>
+        <div class='filter-buttons'>
+          <%= link_to t('dbdoc.allactions'), dbdoc_engine.admin_dashboard_path,
+              class: "filter-button #{'active' unless params[:action_type]}",
+              data: { turbo_action: 'replace' } %>
+          <%= link_to t('dbdoc.create'), dbdoc_engine.admin_dashboard_path(action_type: 'create'),
+              class: "filter-button #{'active' if params[:action_type] == 'create'}",
+              data: { turbo_action: 'replace' } %>
+          <%= link_to t('dbdoc.update'), dbdoc_engine.admin_dashboard_path(action_type: 'update'),
+              class: "filter-button #{'active' if params[:action_type] == 'update'}",
+              data: { turbo_action: 'replace' } %>
+          <%= link_to t('dbdoc.delete'), dbdoc_engine.admin_dashboard_path(action_type: 'delete'),
+              class: "filter-button #{'active' if params[:action_type] == 'delete'}",
+              data: { turbo_action: 'replace' } %>
+        </div>
+      </div>
+
+      <div class='table-responsive dashboard_table_scroll'>
+        <table class='table table-hover mb-0'>
+          <thead class='sticky-top dashboard_table_header'>
+            <%= render partial: 'dbdoc_engine/admin/dashboard/changelog_table_headers' %>
+          </thead>
+          <tbody>
+            <%= render partial: 'dbdoc_engine/admin/dashboard/changelog_rows', locals: { changelogs: @changelogs } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class='dashboard-chart-section'>
+      <div class='dashboard-section-title mb-3'><i class="bi bi-bar-chart-line me-2"></i><%= t('dbdoc.actionoverview') %></div>
+      <div class='dashboard-chart-wrap'>
+        <canvas
+          id='actionBarChart'
+          data-controller='chart'
+          data-chart-data-value='<%= @chart_data.to_json %>'>
+        </canvas>
+      </div>
+    </div>
+  </div>
+</div>

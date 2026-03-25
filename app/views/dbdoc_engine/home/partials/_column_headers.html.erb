@@ -1,0 +1,23 @@
+<!-- Table header row for group content/column details -->
+<tr class='group-content-header'>
+  <!-- Logical name of the column/group -->
+  <th class='text-secondary third-header third-header-1' width= "13%"><%= t('dbdoc.name') %></th>
+  <!-- Physical name in the database -->
+  <th class='text-secondary third-header' width= "11%"><%= t('dbdoc.physicalname') %></th>
+  <!-- Data type (e.g., integer, varchar) -->
+  <th class='text-secondary third-header' width= "7%"><%= t('dbdoc.type') %></th>
+  <!-- Length/size of the field -->
+  <th class='text-secondary third-header' width="5%"><%= t('dbdoc.length') %></th>
+  <!-- Additional settings (e.g., NOT NULL, AUTO_INCREMENT) -->
+  <th class='text-secondary third-header' width="12%"><%= t('dbdoc.constraints') %></th>
+  <!-- Foreign key or reference information -->
+  <th class='text-secondary third-header' width="3%"><%= t('dbdoc.references') %></th>
+  <!-- Default value for the column -->
+  <th class='text-secondary third-header' width="8%"><%= t('dbdoc.defaultvalue') %></th>
+  <!-- Sample value for the column -->
+  <th class='text-secondary third-header' width="9%"><%= t('dbdoc.samplevalue') %></th>
+  <!-- Decimal Precision for the column -->
+  <th class='text-secondary third-header' width="9.5%"><%= t('dbdoc.decimalprecision') %></th>
+  <!-- Remarks or comments about the column -->
+  <th class='text-secondary third-header' width="30%"><%= t('dbdoc.remarks') %></th>
+</tr>

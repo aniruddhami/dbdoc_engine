@@ -1,0 +1,88 @@
+<%# Table Group Form Partial - Updated to handle both created_by and updated_by %>
+<div class="d-flex ms-5">
+  <div class="bg-white p-4 rounded shadow w-50">
+    <%= form_with(
+      model: [:admin, table_group],
+      local: true,
+      class: 'needs-validation p-4 bg-white rounded',
+      data: {
+        controller: 'table-group-validation',
+        action: 'submit->table-group-validation#validate',
+        table_group_validation_existing_names_value: [], # This will be populated via AJAX
+        table_group_id: table_group.persisted? ? table_group.id : nil,
+        original_group_name: table_group.persisted? ? table_group.group_name : nil
+      }
+    ) do |f| %>
+      <!-- Group Name Field -->
+      <div class='mb-4'>
+        <%= f.label :group_name, t('dbdoc.group_name'), class: 'form-label fw-semibold required-field' %>
+        <%= f.text_field :group_name,
+          class: 'form-control form-control',
+          placeholder: t('dbdoc.enter_group_name'),
+          data: {
+            table_group_validation_target: 'groupName'
+          }
+        %>
+        <% if table_group.errors[:group_name].any? %>
+          <div class='invalid-feedback d-block'>
+            <%= table_group.errors[:group_name].first %>
+          </div>
+        <% end %>
+      </div>
+      
+      <% if table_group.new_record? %>
+        <!-- Created By Field - Only shown for new records -->
+        <div class='mb-4'>
+          <%= f.label :created_by, t('dbdoc.created_by'), class: 'form-label fw-semibold required-field' %>
+          <%= f.text_field :created_by,
+            class: 'form-control form-control',
+            placeholder: t('dbdoc.enter_your_name'),
+            data: {
+              table_group_validation_target: 'createdBy'
+            }
+          %>
+        </div>
+        
+        <!-- Hidden Updated By Field - For new records -->
+        <%= f.hidden_field :updated_by,
+          data: {
+            table_group_validation_target: 'updatedBy'
+          }
+        %>
+      <% else %>
+        <!-- Updated By Field - Only shown for existing records -->
+        <div class='mb-4'>
+          <%= f.label :updated_by, t('dbdoc.updated_by'), class: 'form-label fw-semibold required-field' %>
+          <%= f.text_field :updated_by,
+            value: "", 
+            class: 'form-control form-control',
+            placeholder: t('dbdoc.enter_your_name'),
+            data: {
+              table_group_validation_target: 'updatedBy'
+            }
+          %>
+        </div>
+      <% end %>
+      
+      <!-- Group Color Field -->
+      <div class='mb-4'>
+        <%= f.label :group_color, t('dbdoc.group_color'), class: 'form-label fw-semibold required-field' %>
+        <%= f.color_field :group_color,
+          class: 'form-control form-control color-thin',
+          value: f.object.group_color || '#ff5733',
+          data: {
+            table_group_validation_target: 'groupColor'
+          }
+        %>
+      </div>
+      
+      <!-- Submit Button -->
+      <div class='d-flex'>
+        <%# Submit button %>
+        <%= f.submit t('dbdoc.save_table_group'), class: 'btn btn-success btn-sm px-4 py-2 shadow-sm' %>
+        <%# Back button %>
+        <%= link_to t('dbdoc.back'), dbdoc_engine.admin_db_design_table_groups_path, class: 'btn btn-secondary btn-sm shadow px-4 py-2 ms-2' %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<!-- Group section: displays a table and its columns, styled with the group's color -->
+<div class='bg-white rounded-1 shadow-sm mb-4 group-section' style='border-left: 4px solid <%= group.group_color %>;'>
+  <!-- Group header row, clickable to toggle fields visibility -->
+  <div class='d-flex align-items-center justify-content-between py-2 px-3 shadow-sm group-header' data-action='click->table-details#toggleFieldsHeader'>
+    <div class='main-left'>
+      <div class='d-flex align-items-center me-3 group-header-left'>
+        <!-- Badge showing the number of columns, with semi-transparent background in group color -->
+        <div class='badge d-inline-flex align-items-center justify-content-center rounded-circle ms-2 fw-bold group-count-badge'
+             style='background-color: rgba(<%= group.group_color.delete('#').scan(/../).map{|h| h.to_i(16)}.join(', ') %>, 0.3);
+                    color: <%= group.group_color %>;'>
+          <%= columns_count %>
+        </div>
+      </div>
+      <!-- Table name (logical name) -->
+      <span class='group-name'><%= table.table_name %></span>
+    </div>
+    <!-- Button to toggle the visibility of the columns/fields -->
+    <button class='border-0 rounded-pill fw-medium fs-7 py-1 px-4 view-button active'>
+      <%= t('dbdoc.view') %>
+    </button>
+  </div>
+  <!-- Group content: the list of columns for this table, initially visible -->
+  <div class='group-content active' data-table-details-target='fieldsContent'>
+  <div class='table-responsive'>
+    <table class='table mb-0 fs-6'>
+      <thead class='table-secondary bg-light'>
+        <!-- Render the table header row for columns -->
+        <%= render 'dbdoc_engine/home/partials/column_headers' %>
+      </thead>
+      <tbody>
+        <% if columns_count == 0 %>
+          <!-- Show message if there are no columns in this table -->
+          <tr>
+            <td colspan="8" class='no-tables-message ps-4 text-secondary'>
+              <%= t('dbdoc.no_tables_created_in_this_group_yet') %>
+            </td>
+          </tr>
+        <% else %>
+          <!-- Render each column row for this table -->
+          <% table.db_design_dynamic_columns.each do |column| %>
+            <%= render 'dbdoc_engine/home/partials/column_row', column: column, group: group %>
+          <% end %>
+        <% end %>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>

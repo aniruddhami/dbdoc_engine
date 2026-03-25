@@ -1,0 +1,43 @@
+<!-- Action Type Dropdown Filter -->
+<div class='col-md-3'>
+  <div class='input-group'>
+    <!-- Icon for action type -->
+    <span class='input-group-text'><i class='bi bi-gear'></i></span>
+    <!-- Dropdown for selecting action type (create, update, delete, etc.) -->
+    <%= f.select :action_type, action_type_options,
+        { selected: params[:action_type] },
+        class: 'form-select salect' %>
+  </div>
+</div>
+
+<!-- Date From Filter -->
+<div class='col-md-3'>
+  <div class='input-group'>
+    <!-- Icon for date from -->
+    <span class='input-group-text'><i class='bi bi-calendar'></i></span>
+    <!-- Date picker for start date filter -->
+    <%= f.date_field :date_from, value: params[:date_from],
+        class: 'form-control cantrol', placeholder: 'From Date' %>
+  </div>
+</div>
+
+<!-- Date To Filter -->
+<div class='col-md-3'>
+  <div class='input-group'>
+    <!-- Icon for date to -->
+    <span class='input-group-text'><i class='bi bi-calendar'></i></span>
+    <!-- Date picker for end date filter -->
+    <%= f.date_field :date_to, value: params[:date_to],
+        class: 'form-control cantrol', placeholder: 'To Date' %>
+  </div>
+</div>
+
+<!-- Filter Action Buttons -->
+<div class='col-md-12 mt-3'>
+  <div class='d-flex gap-2'>
+    <!-- Button to apply filters -->
+    <%= f.submit 'Apply Filters', class: 'btn applybutton' %>
+    <!-- Button to clear filters and reset the form -->
+    <%= link_to 'Clear Filters', dbdoc_engine.admin_dashboard_path, class: 'btn clear-button' %>
+  </div>
+</div>

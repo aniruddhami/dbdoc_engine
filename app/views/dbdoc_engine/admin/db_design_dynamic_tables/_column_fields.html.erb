@@ -1,0 +1,225 @@
+<%# This partial displays a column entry in the table design It uses accordion pattern to show/hide column details Each column can be configured with data type, constraints, and relationships  %>
+<div class='column-fields mb-4'
+     data-controller='column-type column'
+     data-column-type-target='columnFields'
+     data-table-id='<%= f.object.db_design_dynamic_table_id || table&.id %>'>
+  
+  <!-- Single Accordion Container -->
+  <div class='accordion'>
+    <div class='accordion-item' data-controller="dbdoc-accordion">
+      <h2 class='accordion-header'>
+        <% accordion_id = "column-#{f.object.id || "new-#{SecureRandom.hex(4)}"}" %>
+        <button class='accordion-button collapsed'
+                type='button'
+                data-action='click->dbdoc-accordion#toggle'
+                data-dbdoc-accordion-target="button"
+                aria-expanded='false'
+                aria-controls='<%= accordion_id %>'>
+          <% if f.object.column_name.present? %>
+            <strong><%= f.object.column_name %></strong>
+            <span class='ms-2 text-muted'>
+              <%= f.object.data_type %>
+              <% if f.object.length.present? %>(<%= f.object.length %>)<% end %>
+              <% if f.object.decimal_precision.present? && ['real', 'double precision', 'numeric', 'decimal'].include?(f.object.data_type) %>
+                ,<%= f.object.decimal_precision %> decimal places
+              <% end %>
+            </span>
+            <% if f.object.is_primary_key %><span class='badge bg-primary ms-2'>PK</span><% end %>
+            <% if f.object.is_foreign_key %><span class='badge bg-info ms-2'>FK</span><% end %>
+            <% if f.object.not_null %><span class='badge bg-warning ms-2'>NOT NULL</span><% end %>
+          <% else %>
+            <em><%= t('dbdoc.new_column') %></em>
+          <% end %>
+        </button>
+      </h2>
+      
+      <!-- Accordion Content -->
+      <div id='<%= accordion_id %>'
+           class='accordion-collapse collapse'
+           data-dbdoc-accordion-target="content">
+        <div class='accordion-body'>
+          
+          <!-- Column details form -->
+          <div class='card mb-3'>
+            <!-- Card header with column details title -->
+            <div class='card-header bg-white d-flex justify-content-between align-items-center'>
+              <h5 class='mb-0 fs-6'><%= t('dbdoc.column_details') %></h5>
+            </div>
+            <div class='card-body'>
+              <!-- First row: Column name, Physical column name, Data type -->
+              <div class='row mb-3'>
+                <div class='col-md-4'>
+                  <!-- Column name field with validation feedback -->
+                  <%= f.label :column_name, t('dbdoc.column_name'), class: 'form-label required-field' %>
+                  <%= f.text_field :column_name,
+                      class: "form-control #{f.object.errors[:column_name].any? ? 'is-invalid' : ''}",
+                      data: {
+                        error_target: 'columnName',
+                        column_type_target: 'columnNameInput',
+                        action: 'input->column#updateAccordionTitle'
+                      } %>
+                </div>
+                <div class='col-md-4'>
+                  <!-- Physical column name field with validation feedback -->
+                  <%= f.label :physical_column_name, t('dbdoc.physical_column_name'), class: 'form-label required-field' %>
+                  <%= f.text_field :physical_column_name,
+                      class: "form-control #{f.object.errors[:physical_column_name].any? ? 'is-invalid' : ''}",
+                      data: { error_target: 'physicalColumnName' } %>
+                </div>
+                <div class='col-md-4'>
+                  <!-- Data type selector dropdown -->
+                  <%= f.label :data_type, t('dbdoc.data_type'), class: 'form-label required-field' %>
+                  <%= data_type_select(f, f.object.data_type) %>
+                </div>
+              </div>
+              <!-- Second row: Length, Decimal Precision, Default value -->
+              <div class='row mb-3'>
+                <div class='col-md-4'>
+                  <!-- Length field with validation and suggestion feature -->
+                  <%= f.label :length, t('dbdoc.length'), class: 'form-label' %>
+                  <%= f.number_field :length,
+                      class: "form-control #{f.object.errors[:length].any? ? 'is-invalid' : ''}",
+                      min: 1,
+                      data: {
+                        column_type_target: 'length',
+                        action: 'input->column-type#clearSuggestion input->column#updateAccordionTitle',
+                        error_target: 'length'
+                      } %>
+                  <!-- Helper text area for length suggestions based on data type -->
+                  <small class='form-text text-muted' data-column-type-target='lengthSuggestion'></small>
+                </div>
+                <!-- New Decimal Precision field - hidden by default and shown by Stimulus controller -->
+                <div class='col-md-4' data-column-type-target='decimalPrecisionContainer'>
+                  <!-- Decimal precision field with validation -->
+                  <%= f.label :decimal_precision, t('dbdoc.decimal_precision'), class: 'form-label' %>
+                  <%= f.number_field :decimal_precision,
+                      class: "form-control #{f.object.errors[:decimal_precision].any? ? 'is-invalid' : ''}",
+                      min: 0,
+                      data: {
+                        column_type_target: 'decimalPrecision',
+                        action: 'input->column#updateAccordionTitle',
+                        error_target: 'decimalPrecision'
+                      } %>
+                  <small class='form-text text-muted'><%= t('dbdoc.decimal_precision_hint') %></small>
+                </div>
+                <div class='col-md-4'>
+                  <!-- Default value field with validation -->
+                  <%= f.label :default_value, t('dbdoc.default_value'), class: 'form-label' %>
+                  <%= f.text_field :default_value,
+                      class: "form-control #{f.object.errors[:default_value].any? ? 'is-invalid' : ''}",
+                      data: { error_target: 'defaultValue' } %>
+                </div>
+              </div>
+              <!-- Third row: Sample value and Column properties -->
+              <div class='row mb-3'>
+                <div class='col-md-4'>
+                  <!-- Sample value field with validation -->
+                  <%= f.label :sample_value, t('dbdoc.sample_value'), class: 'form-label' %>
+                  <%= f.text_field :sample_value,
+                      class: "form-control #{f.object.errors[:sample_value].any? ? 'is-invalid' : ''}",
+                      data: { error_target: 'sampleValue' } %>
+                </div>
+                <div class='col-md-4'>
+                  <!-- Column properties section with checkboxes for constraints -->
+                  <label class='form-label'><%= t('dbdoc.column_properties') %></label>
+                  <!-- Key checkbox options organized in a grid -->
+                  <div class='row'>
+                    <div class='col-md-3'>
+                      <!-- Primary key checkbox with accordion update event -->
+                      <div class='form-check mt-2'>
+                        <%= f.check_box :is_primary_key,
+                                        class: 'form-check-input',
+                                        data: { action: 'change->column#updateAccordionTitle' } %>
+                        <%= f.label :is_primary_key, 'Primary🔑', class: 'form-check-label' %>
+                      </div>
+                    </div>
+                    <div class='col-md-3'>
+                      <!-- Candidate key checkbox -->
+                      <div class='form-check mt-2'>
+                        <%= f.check_box :is_candidate_key, class: 'form-check-input' %>
+                        <%= f.label :is_candidate_key, 'Candidate🔑', class: 'form-check-label' %>
+                      </div>
+                    </div>
+                    <div class='col-md-3'>
+                      <!-- Unique key checkbox -->
+                      <div class='form-check mt-2'>
+                        <%= f.check_box :is_unique_key, class: 'form-check-input' %>
+                        <%= f.label :is_unique_key, 'Unique🔑', class: 'form-check-label' %>
+                      </div>
+                    </div>
+                    <div class='col-md-3'>
+                      <!-- Indexed checkbox -->
+                      <div class='form-check mt-2'>
+                        <%= f.check_box :is_indexed, class: 'form-check-input' %>
+                        <%= f.label :is_indexed, 'Indexed', class: 'form-check-label' %>
+                      </div>
+                    </div>
+                    <div class='col-md-3'>
+                      <!-- Not null checkbox with accordion update event -->
+                      <div class='form-check mt-2'>
+                        <%= f.check_box :not_null,
+                                        class: 'form-check-input',
+                                        data: { action: 'change->column#updateAccordionTitle' } %>
+                        <%= f.label :not_null, 'Not Null', class: 'form-check-label' %>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Foreign key section toggle -->
+              <div class='row mb-3'>
+                <div class='col-12'>
+                  <!-- Foreign key checkbox to toggle related fields -->
+                  <div class='form-check mb-2'>
+                    <%= f.check_box :is_foreign_key,
+                        class: 'form-check-input foreign-key-checkbox',
+                        data: { action: 'click->column#toggleForeignKeyFields change->column#updateAccordionTitle' } %>
+                    <%= f.label :is_foreign_key, t('dbdoc.is_foreign_key?'), class: 'form-check-label fw-semibold' %>
+                  </div>
+                </div>
+              </div>
+              <!-- Render foreign key fields partial - shown/hidden based on checkbox -->
+              <%= render 'foreign_key_fields', f: f, other_tables: %>
+              <!-- Last row: Description and Created by fields -->
+              <div class='row'>
+                <div class='col-md-6'>
+                  <!-- Description field with validation -->
+                  <%= f.label :description, t('dbdoc.description'), class: 'form-label' %>
+                  <%= f.text_area :description,
+                      class: "form-control #{f.object.errors[:description].any? ? 'is-invalid' : ''}",
+                      rows: 1,
+                      data: { error_target: 'description' } %>
+                </div>
+                <div class='col-md-6'>
+                  <!-- Created by field with validation -->
+                  <%= f.label :created_by, t('dbdoc.created_by'), class: 'form-label required-field' %>
+                  <%= f.text_field :created_by,
+                      class: "form-control #{f.object.errors[:created_by].any? ? 'is-invalid' : ''}",
+                      data: { error_target: 'createdBy' } %>
+                </div>
+              </div>
+              <!-- Hidden fields and remove button -->
+              <div class='mt-3'>
+                <!-- Hidden field to store table ID reference -->
+                <%= f.hidden_field :table_id, value: f.object.db_design_dynamic_table_id || table&.id %>
+                <!-- Hidden field for soft delete functionality -->
+                <%= f.hidden_field :_destroy, data: {
+                  column_target: 'destroyField',
+                  column_type_target: 'destroyInput'
+                } %>
+                <!-- Button to remove this column from the table -->
+                <button type='button'
+                       class='btn btn-danger remove-column-btn'
+                       data-action='column#remove'
+                       data-column-type-target='removeButton'>
+                  <i class='bi bi-trash me-1'></i><%= t('dbdoc.remove') %>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

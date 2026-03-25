@@ -1,0 +1,47 @@
+<!-- Card container for the changelog filter form -->
+<div class='card mb-4'>
+  <div class='card-body changelog-above'>
+    <!-- Form for filtering changelogs, using the GET method to maintain parameters in the URL -->
+    <%= form_tag dbdoc_engine.changelogs_path, method: :get, class: 'row g-3' do %>
+
+      <!-- Dropdown to select the entity type (e.g., Table, Column, User) -->
+      <div class='col-md-4'>
+        <label class='form-label lable'><%= t('dbdoc.entity_type') %></label>
+        <%= select_tag :entity_type, options_for_select(entity_type_options, selected: params[:entity_type]), class: 'form-select salect' %>
+      </div>
+
+      <!-- Dropdown to select the action type (e.g., Create, Update, Delete) -->
+      <div class='col-md-4'>
+        <label class='form-label lable'><%= t('dbdoc.action_type') %></label>
+        <%= select_tag :action_type, options_for_select(action_type_options, selected: params[:action_type]), class: 'form-select salect' %>
+      </div>
+
+      <!-- Input field to filter by entity name -->
+      <div class='col-md-4'>
+        <label class='form-label lable'><%= t('dbdoc.entity_name') %></label>
+        <%= text_field_tag :entity_name, params[:entity_name], placeholder: 'Filter by name', class: 'form-control cantrol' %>
+      </div>
+
+      <!-- Date picker to select the start date for filtering -->
+      <div class='col-md-4'>
+        <label class='form-label lable'><%= t('dbdoc.date_from') %></label>
+        <%= date_field_tag :date_from, params[:date_from], class: 'form-control cantrol' %>
+      </div>
+
+      <!-- Date picker to select the end date for filtering -->
+      <div class='col-md-4'>
+        <label class='form-label lable'><%= t('dbdoc.date_to') %></label>
+        <%= date_field_tag :date_to, params[:date_to], class: 'form-control cantrol' %>
+      </div>
+
+      <!-- Buttons to apply or clear filters -->
+      <div class='col-md-4 d-flex align-items-end justify-content-end'>
+        <%= submit_tag t('dbdoc.apply_filters'), class: 'btn applybutton me-2' %>
+        <!-- Link to reset filters and reload the changelogs page -->
+        <%= link_to t('dbdoc.clear'), dbdoc_engine.changelogs_path, class: 'btn clear-button' %>
+      </div>
+
+    <% end %>
+    <!-- End of form -->
+  </div>
+</div>

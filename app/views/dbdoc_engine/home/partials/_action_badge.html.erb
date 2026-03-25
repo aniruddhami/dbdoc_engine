@@ -1,0 +1,11 @@
+<% case action_type %>
+<% when 'create' %>
+  <!-- Display a green badge when the action type is 'create' -->
+  <span class='badge bg-success'><%= t('dbdoc.create') %></span>
+<% when 'update' %>
+  <!-- Display a yellow badge when the action type is 'update' -->
+  <span class='badge bg-warning text-dark'><%= t('dbdoc.update') %></span>
+<% when 'delete' %>
+  <!-- Display a red badge when the action type is 'delete' -->
+  <span class='badge bg-danger'><%= t('dbdoc.delete') %></span>
+<% end %>

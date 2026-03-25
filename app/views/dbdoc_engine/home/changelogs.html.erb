@@ -1,0 +1,20 @@
+<div class="changelog-contents py-4 pe-4">
+  <h1 class="changelogs h2 mb-4"><%= t('dbdoc.changelogs') %></h1>
+  <!-- Filter Form -->
+  <%= render 'dbdoc_engine/home/partials/filter_form', entity_type_options: entity_type_options, action_type_options: action_type_options %>
+  <!-- Changelog Table -->
+  <div class="card changelog-below">
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <%= render 'dbdoc_engine/home/partials/changelog_table_headers' %>
+        </thead>
+        <tbody>
+          <%= render 'dbdoc_engine/home/partials/changelog_rows', changelogs: @changelogs %>
+        </tbody>
+      </table>
+    </div>
+    <!-- Pagination Controls -->
+    <%= render 'dbdoc_engine/home/partials/pagination', collection: @changelogs %>
+  </div>
+</div>

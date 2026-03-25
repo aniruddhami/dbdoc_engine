@@ -1,0 +1,59 @@
+<div class='login-bg'>
+  <div class='login-card-container'>
+
+    <%# Left side: Illustration and tagline %>
+    <div class='login-left'>
+      <img src='<%= asset_path('dbdoc_engine/log_in_image.png') %>' alt='Login illustration' class='login-illustration' />
+      <div class='login-title'><%= t('dbdoc.login.title') %></div>
+      <div class='login-desc'>
+        <%= t('dbdoc.login.description_html').html_safe %>
+      </div>
+    </div>
+    
+    <!-- Right side: Login form -->
+    <div class='login-right'>
+      <!-- Button group: Back to main project + Language toggle -->
+      <div class="login-form-btn-row d-flex align-items-center" style="position: absolute; top: 18px; right: 24px; z-index: 10;">
+        <a href="/"
+           class="back-main-btn d-flex align-items-center justify-content-center fw-bold border-0 me-2"
+           title="<%= t('dbdoc.back_to_main_project') %>"
+           style="margin-right:10px;">
+          <%= t('dbdoc.back_to_main_project') %>
+        </a>
+        <%= render 'dbdoc_engine/shared/language_button' %>
+      </div>
+      
+      <div class='login-logo-row'>
+        <img src='/dbdoc_engine_assets/images/dblogo.svg' alt='DB DOCS Logo' class='login-logo' />
+        <span class='login-logo-text'><%= t('dbdoc.login.title') %></span>
+      </div>
+      
+      <%= form_with url: login_path, method: :post, class: 'login-form', 
+                    data: { controller: "login", action: "submit->login#validate" } do |f| %>
+        <div class='login-field'>
+          <%= f.label :username, t('dbdoc.login.username'), class: 'login-label' %>
+          <%= f.text_field :username, class: 'login-input', 
+                          data: { login_target: "username" }, 
+                          autocomplete: 'username' %>
+        </div>
+        
+        <div class='login-field'>
+          <%= f.label :password, t('dbdoc.login.password'), class: 'login-label' %>
+          <%= f.password_field :password, class: 'login-input', 
+                              data: { login_target: "password" }, 
+                              autocomplete: 'current-password' %>
+        </div>
+        
+        <div class='login-btn-row'>
+          <%= f.submit t('dbdoc.login.login_button'), class: 'login-btn' %>
+        </div>
+      <% end %>
+      
+      <!-- Hidden translations div -->
+      <div id="translations" style="display: none;" 
+           data-username-required="<%= t('dbdoc.login.errors.username_required') %>"
+           data-password-required="<%= t('dbdoc.login.errors.password_required') %>">
+      </div>
+    </div>
+  </div>
+</div>

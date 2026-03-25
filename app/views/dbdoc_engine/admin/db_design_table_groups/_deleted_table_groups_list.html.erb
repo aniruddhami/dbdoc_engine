@@ -1,0 +1,75 @@
+<%= turbo_frame_tag 'deleted_table_groups_results' do %>
+  <% if table_groups.empty? %>
+    <!-- No Data Message -->
+    <div class='text-center py-5'>
+      <i class='bi bi-trash fs-1 text-muted mb-3'></i>
+      <h5 class='text-muted'><%= t('dbdoc.no_deleted_table_groups_found') %></h5>
+      <% if params[:search].present? %>
+        <p class='text-muted'><small><%= t('dbdoc.try_different_criteria') %><%= link_to t('dbdoc.view_all_deleted_groups'), dbdoc_engine.deleted_groups_admin_db_design_table_groups_path %></small></p>
+      <% end %>
+    </div>
+  <% else %>
+    <!-- Table Card -->
+    <div class='card card-custom shadow-sm mb-4'>
+      <div class='card-body p-0'>
+        <div class='table-responsive p-1'>
+          <table class='table'>
+            <thead class='table-light bg-light'>
+              <tr>
+                <th class='text-custom-secondary' width="35%"><small><%= t('dbdoc.group_name') %></small></th>
+                <th class='text-custom-secondary' width="35%"><small><%= t('dbdoc.tables') %></small></th>
+                <th class='text-custom-secondary' width="35%"><small><%= t('dbdoc.deleted_at') %></small></th>
+                <th class=' text-custom-secondary' width="10%"><small><%= t('dbdoc.actions') %></small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% table_groups.each do |group| %>
+                <tr class='table-danger bg-opacity-10'>
+                  <!-- Group Name -->
+                  <td>
+                    <div class='d-flex align-items-center'>
+                      <span class='me-2 colour-circle-1' style='background-color: <%= group.group_color %>;'></span>
+                      <small><%= group.group_name %></small>
+                    </div>
+                  </td>
+                  <td>
+                    <small class='ms-3'>
+                      <%= DbdocEngine::DbDesignDynamicTableQueries.count_tables_in_group(group, true) %>
+                    </small>
+                  </td>
+                  <!-- Deleted at timestamp -->
+                  <td>
+                    <small class='text-danger'>
+                      <i class='bi bi-calendar-x me-1'></i>
+                      <%= group.deleted_at&.strftime('%Y-%m-%d %H:%M') %>
+                    </small>
+                  </td>
+                  <td class='text-end'>
+                    <div class='d-flex justify-content-end gap-2'>
+                      <%= button_to dbdoc_engine.restore_admin_db_design_table_group_path(group),
+                          method: :patch,
+                          class: 'btn btn-outline-success btn-sm px-3 shadow-sm',
+                          data: { turbo: false } do %>
+                        <small><i class='bi bi-arrow-counterclockwise me-1'></i></small>
+                      <% end %>
+                      <%= button_to dbdoc_engine.permanent_destroy_admin_db_design_table_group_path(group),
+                          method: :delete,
+                          data: { confirm: 'Are you sure? This cannot be undone!', turbo: false },
+                          class: 'btn btn-outline-danger btn-sm px-3 shadow-sm' do %>
+                        <small><i class='bi bi-trash-fill me-1'></i></small>
+                      <% end %>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <!-- Pagination -->
+        <div class='d-flex mt-3 justify-content-end'>
+          <small><%= paginate table_groups, theme: 'dbdoc_engine' %></small>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

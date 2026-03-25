@@ -1,0 +1,14 @@
+
+<div data-controller="language" class="language-toggle-container me-2">
+  <button
+    class="btn language-toggle"
+    type="button"
+    data-action="click->language#toggleLanguage"
+    data-language-target="button">
+    <% if I18n.locale == :ja %>
+      <img src="/dbdoc_engine_assets/images/japan_circle.png" alt="日本語" class="language-japan-flag">
+    <% else %>
+      <img src="/dbdoc_engine_assets/images/uk_circle_transparent.png" alt="English" class="language-flag">
+    <% end %>
+  </button>
+</div>

@@ -1,0 +1,82 @@
+<%= turbo_frame_tag 'table_groups_results' do %>
+  <% if table_groups.any? %>
+    <!-- Table Groups List -->
+    <div class='table-responsive p-1'>
+      <table class='table'>
+        <thead class='table-secondary bg-light'>
+          <tr>
+            <!-- Group Name Header -->
+            <th class='text-custom-secondary'><small><%= t('dbdoc.group_name') %></small></th>
+
+            <!-- Number of tables header -->
+            <th class='text-custom-secondary'><small><%= t('dbdoc.tables') %></small></th>
+
+            <!-- Actions Header - left aligned as requested -->
+            <th class='text-end pe-5 text-custom-secondary'><small><%= t('dbdoc.actions') %></small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% table_groups.each do |group| %>
+            <tr>
+              <!-- Group Name -->
+              <td>
+                <div class='d-flex align-items-center'>
+                  <span class='me-2 colour-circle-1' style='background-color: <%= group.group_color %>;'></span>
+                  <small><%= group.group_name %></small>
+                </div>
+              </td>
+
+              <!-- Number of tables associated with the group -->
+              <td>
+                <small>
+                  <%= DbdocEngine::DbDesignDynamicTableQueries.count_tables_in_group(group) %>
+                </small>
+              </td>
+
+              <!-- Edit and Delete Buttons - still right-aligned -->
+              <td>
+                <div class='d-flex justify-content-end gap-2'>
+                  <!-- Edit Group Button -->
+                  <%= link_to dbdoc_engine.edit_admin_db_design_table_group_path(group),
+                        class: 'btn btn-outline-warning btn-sm px-3 shadow-sm',
+                        data: { turbo_frame: '_top' } do %>
+                    <small><i class='bi bi-pencil-square me-1'></i></small>
+                  <% end %>
+
+                  <!-- Delete Group Button -->
+                  <%= button_to dbdoc_engine.admin_db_design_table_group_path(group), method: :delete, data: { confirm: 'Are you sure?', turbo: false }, class: 'btn btn-outline-danger btn-sm px-3 shadow-sm' do %>
+                    <small><i class='bi bi-trash-fill me-1'></i></small>
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Section -->
+    <div class='d-flex mt-3 justify-content-end mb-3'>
+      <small><%= paginate table_groups, theme: 'dbdoc_engine' %></small>
+    </div>
+  <% else %>
+    <!-- No Table Groups Found Message -->
+    <div class='text-center py-5'>
+      <i class='bi bi-search fs-1 text-muted mb-3'></i>
+      <h5 class='text-muted'><%= t('dbdoc.no_table_groups_found') %></h5>
+
+      <% if search_query.present? %>
+        <!-- Message when filter is applied but no results -->
+        <p class='text-muted'>
+          <small>
+            <%= t('dbdoc.try_different_criteria') %>
+            <%= link_to t('dbdoc.view_all_groups'), dbdoc_engine.admin_db_design_table_groups_path %>
+          </small>
+        </p>
+      <% else %>
+        <!-- Message when no groups exist -->
+        <p class='text-muted'><small><%= t('dbdoc.get_started_by_creating_new_table_group') %></small></p>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

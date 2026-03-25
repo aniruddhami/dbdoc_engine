@@ -1,0 +1,23 @@
+<%# Edit table page view Sets page title and renders the shared form%>
+<% content_for :title, t('dbdoc.edit_table') %>
+<!-- Custom Styled Breadcrumbs -->
+  <div class='d-flex align-items-center mb-3 breadcrumb-container mt-4 ms-5'>
+    <a href='<%= dbdoc_engine.root_path %>' class='text-decoration-none text-muted'>
+      <small><i class='bi bi-house-door'></i></small>
+    </a>
+    <span class='slash'> / </span>
+    <a href="<%= dbdoc_engine.admin_dashboard_path(locale: I18n.locale) %>" class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.dashboardbread') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <a href='<%= dbdoc_engine.admin_db_design_dynamic_tables_path %>' class='text-decoration-none text-muted'>
+      <small><%= t('dbdoc.dynamic_tables_header') %></small>
+    </a>
+    <span class='slash'> / </span>
+    <small><span class='text-custom-primary fw-medium'><%= t('dbdoc.edit_table') %></span></small>
+  </div>
+<h4 class='fw-bold mt-3 ms-5 mb-2 text-custom-primary'>
+  <i class='bi bi-pencil-square me-1'></i><%= t('dbdoc.edit_table') %>
+</h4>
+<%= render 'form', table: @table, other_tables: @other_tables, existing_tables: @existing_tables %>
+<br>

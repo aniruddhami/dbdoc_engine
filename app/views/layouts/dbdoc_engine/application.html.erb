@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang='<%= @html_lang %>'>
+  <head>
+    <%# Basic meta tags and page title %>
+    <title><%= content_for(:title) || 'dbdoc' %></title>
+    <meta name='viewport' content='width=device-width,initial-scale=1'>
+    <meta name='apple-mobile-web-app-capable' content='yes'>
+    <meta name='mobile-web-app-capable' content='yes'>
+    <meta name='turbo-prefetch' content='false'>
+    <%# Security and Rails-specific tags %>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%# Additional head content if provided %>
+    <%= yield :head %>
+    <%# PWA manifest support (commented out) %>
+    <%#= tag.link rel: 'manifest', href: pwa_manifest_path(format: :json) %>
+    <%# Favicon and icon resources %>
+    <link rel='icon' href='/dbdoc_engine_assets/images/logo.png' type='image/png'>
+    <link rel='icon' href='/dbdoc_engine_assets/images/logo.svg' type='image/svg+xml'>
+    <link rel='apple-touch-icon' href='/icon.png'>
+    <%# Google Fonts - Noto Sans JP %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <%# Stylesheet includes %>
+    <%#= stylesheet_link_tag :app, 'data-turbo-track': 'reload' %>
+    <link href='<%= asset_path('dbdoc_engine/admin.css') %>' rel='stylesheet'>
+    <link href='<%= asset_path('dbdoc_engine/loading_spinner.css') %>' rel='stylesheet'>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Bundle JS (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css'>
+    <link href='<%= asset_path('dbdoc_engine/dbdoc_application.css') %>' rel='stylesheet'>
+    <link href='<%= asset_path('dbdoc_engine/admin_header.css') %>' rel='stylesheet'>
+    <link href='<%= asset_path('dbdoc_engine/dashboard.css') %>' rel='stylesheet'>
+    <link href='<%= asset_path('dbdoc_engine/login.css') %>' rel='stylesheet'>
+    <link href='<%= asset_path('dbdoc_engine/header.css') %>' rel='stylesheet'>
+    <link href='<%= asset_path('dbdoc_engine/table_details.css') %>' rel='stylesheet'>
+    <%# JavaScript includes %>
+    <script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body data-locale="<%= I18n.locale %>" data-controller="notification">
+    <!-- Loading spinner overlay - initially hidden -->
+    <div class='loading-spinner' data-controller='loading-spinner' data-loading-spinner-visible='false'>
+      <div class='spinner-content'>
+        <!-- Custom SVG Loader -->
+        <svg class='pl' width='80' height='80' viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'>
+          <circle class='pl__ring1' cx='64' cy='64' r='60' fill='none' stroke='#364380' stroke-width='8' transform='rotate(-90,64,64)' stroke-linecap='round' stroke-dasharray='377 377' stroke-dashoffset='-376.4'></circle>
+          <circle class='pl__ring3' cx='64' cy='64' r='46' fill='none' stroke='#5366A0' stroke-width='6' transform='rotate(-90,64,64)' stroke-linecap='round' stroke-dasharray='289 289' stroke-dashoffset='-288.6'></circle>
+          <circle class='pl__ring5' cx='64' cy='64' r='36' fill='none' stroke='#758FC6' stroke-width='4' transform='rotate(-90,64,64)' stroke-linecap='round' stroke-dasharray='226.2 226.2' stroke-dashoffset='-225.8'></circle>
+        </svg>
+        <p>Loading, please wait...</p>
+      </div>
+    </div>
+    <%# Admin header partial %>
+    <% unless controller_name == 'db_doc_sessions' && action_name == 'new' %>
+      <%= render 'dbdoc_engine/shared/admin_header' %>
+    <% end %>
+    <%# Main content %>
+    <%= yield %>
+    <%# Flash messages with auto-hide functionality %>
+    <% if flash[:notice] || flash[:alert] %>
+      <div id='flash-message' class='alert <%= flash[:notice] ? 'alert-success' : 'alert-danger' %> position-fixed top-0 end-0 m-3 p-3 shadow'>
+        <%= flash[:notice] || flash[:alert] %>
+      </div>
+      <script>
+        // Auto-hide flash messages after 3 seconds with fade-out effect
+        setTimeout(function() {
+          let flashMessage = document.getElementById('flash-message');
+          if (flashMessage) {
+            flashMessage.style.transition = 'opacity 0.5s';
+            flashMessage.style.opacity = '0';
+            setTimeout(() => flashMessage.remove(), 500);
+          }
+        }, 3000);
+      </script>
+    <% end %>
+    <%# JavaScript translations for localization %>
+    <%= render 'dbdoc_engine/shared/js_translations' %>
+    <meta id='js-translations' data-translations='<%= js_translations %>'>
+    <script>
+      // Set up event listener for Turbo navigation
+      document.addEventListener('turbo:load', function() {
+        // Find all language controllers and update their display
+        const langControllers = document.querySelectorAll('[data-controller="language"]');
+        langControllers.forEach(element => {
+          const controller = window.Stimulus.getControllerForElementAndIdentifier(element, 'language');
+          if (controller) {
+            controller.updateButtonDisplay();
+          }
+        });
+      });
+    </script>
+    <footer class="dbdoc-footer">
+      <div class="footer-content">
+        <span class="footer-version">v1.0.0</span>
+        <!-- You can add more footer content here in the future -->
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,417 @@
+/* Add these styles to your existing CSS */
+.group-header-left {
+  gap: 10px;
+}
+
+.group-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #666C79;
+}
+
+.view-button {
+  background-color: #E7E8EA;
+  color: #666C79;
+  transition: all 0.3s ease;
+}
+
+.view-button.active {
+  background-color: #5366A0;
+  color: white;
+}
+
+.group-content {
+  display: none;
+  padding: 0;
+  background-color: #FFFFFF;
+}
+
+.table-content-inner {
+  display: block;
+}
+
+.group-table-row {
+  font-size: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.group-table-row:last-child {
+  border-bottom: none;
+}
+
+.group-table-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #666C79;
+}
+
+.group-table-notes {
+  color: #666C79;
+  font-size: 14px;
+}
+
+.group-count-badge {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.group-content-header {
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #666C79 !important;
+  font-weight: 600;
+  background-color: #f8f9fa !important;
+  height: 30px !important;
+}
+
+.no-tables-message {
+  padding: 20px;
+  color: #666C79;
+  font-size: 14px;
+}
+
+.main-content-body{
+  padding: 23px;
+  margin-left: 19px;
+}
+
+.dbdoc-breadcrumb {
+  font-size: 12px;
+  font-weight: bold;
+  color: #999EA7;
+}
+
+.dbdocs-breadcrumb {
+  padding-left: 0px;
+  border: none;
+  background-color: transparent;
+  font-size: 12px;
+  color: #364380;
+  font-weight: bold;
+  margin: 0 5px;
+}
+.bg-orange{
+  background-color: rgb(221, 147, 101);
+}
+.bg-darkblue{
+  background-color: rgb(109, 101, 221);
+}
+.bg-green{
+  background-color: rgb(141, 221, 101);
+}
+.bg-yellow{
+  background-color: #ffc107;
+}
+.group-content-name{
+  margin-left: 0px;
+}
+.group-header {
+  cursor: pointer;
+}
+.truncate-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.remarks-text {
+  max-width: 300px;
+}
+
+.group-table-name{
+  border: none !important;
+  padding: 0px;
+  color: #666C79 !important;
+}
+.group-table-notes{
+  border: none !important;  
+  padding: 0px;
+  color: #666C79 !important;
+}
+/* Remove hover effect for table rows */
+.group-table-row:hover {
+  box-shadow: none !important;
+}
+
+/* Ensure text color doesn't change on hover */
+.group-table-row:hover td,
+.group-table-row:hover .truncate-text,
+.group-table-row:hover span {
+  color: inherit !important; /* Keep the original text color */
+}
+.group-table-row:hover td,
+.group-table-row:hover div,
+.group-table-row:hover span {
+  color: inherit !important; /* Keep text color consistent */
+  box-shadow: none !important; /* Remove shadow effects */
+}
+.table>:not(caption)>*>* {
+  background-color: transparent !important; 
+}
+.typedescription{
+  color: #5366A0 !important;
+}
+.relation-link{
+  color: #5366A0 !important;
+  text-decoration: none !important;
+}
+.column-details-header{
+  background-color: transparent !important;
+  color: #666C79 !important;
+  border: none !important;
+  padding-left: 33px !important;
+}
+.group-content-name{
+  background-color: transparent !important;
+  color: #666C79 !important;
+  border: none !important;
+}
+/* Info icon styling */
+.info-icon {
+  color: #5366A0;
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 8px;
+}
+
+/* Custom tooltip styling */
+.custom-tooltip {
+  opacity: 1 !important;
+}
+
+.custom-tooltip .tooltip-inner {
+  background-color: white !important;
+  color: #666C79 !important;
+  border: 1px solid #5366A0 !important;
+  padding: 10px !important;
+  max-width: 300px !important;
+  text-align: left !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Custom tooltip arrow */
+.custom-tooltip .tooltip-arrow::before {
+  border-right-color: #5366A0 !important;
+}
+
+/* Ensure proper alignment */
+.typedescription .d-flex {
+  height: 100%;
+  align-items: center;
+}
+
+/* Make sure tooltips appear above other elements */
+.tooltip {
+  z-index: 9999 !important;
+}
+/* Tooltip heading */
+.type-tooltip-heading {
+  font-size: 12px;
+  color: #5366A0;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+/* Tooltip description/content */
+.type-tooltip-desc {
+  color: #666C79;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* Remove extra margin from last item */
+.type-tooltip-desc:last-child {
+  margin-bottom: 0;
+}
+
+/* Tooltip arrow (right side) */
+.bs-tooltip-end .tooltip-arrow::before,
+.bs-tooltip-auto[data-popper-placement^="right"] .tooltip-arrow::before {
+  border-right-color: #5366A0 !important; /* border color */
+  background: #fff !important; /* arrow fill color */
+}
+
+/* For other directions, if needed: */
+.bs-tooltip-top .tooltip-arrow::before,
+.bs-tooltip-auto[data-popper-placement^="top"] .tooltip-arrow::before {
+  border-top-color: #5366A0 !important;
+  background: #fff !important;
+}
+.bs-tooltip-bottom .tooltip-arrow::before,
+.bs-tooltip-auto[data-popper-placement^="bottom"] .tooltip-arrow::before {
+  border-bottom-color: #5366A0 !important;
+  background: #fff !important;
+}
+.bs-tooltip-start .tooltip-arrow::before,
+.bs-tooltip-auto[data-popper-placement^="left"] .tooltip-arrow::before {
+  border-left-color: #5366A0 !important;
+  background: #fff !important;
+}
+.third-header{
+  border: none !important;
+  box-shadow: none !important;
+  border-bottom-width: 0px !important;
+  border-top-width: 0px !important;
+}
+.third-header-1{
+  padding-left: 27px !important;
+}
+.third-row{
+  padding-left: 20px;
+}
+.third-color{
+  color: #666C79 !important;
+}
+.table-details-row{
+  height: 43px;
+}
+.constraint-badge {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Tooltip box, shown to the right */
+.constraint-badge::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 50%;
+  left: 110%; /* Show to the right of the badge */
+  transform: translateY(-50%);
+  min-width: 140px;
+  max-width: 220px;
+  background: #fff;
+  border: 1.5px solid #5366A0;
+  color: #666C79;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(54, 67, 128, 0.07);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 100;
+  white-space: pre-line;
+  text-align: left;
+}
+
+/* Tooltip arrow pointing left, placed on the left edge of the tooltip box */
+.constraint-badge::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 102%; /* Align with tooltip box */
+  transform: translateY(-50%);
+  border-width: 7px 7px 7px 0;
+  border-style: solid;
+  border-color: transparent #5366A0 transparent transparent;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 101;
+}
+
+.constraint-badge:hover::after,
+.constraint-badge:hover::before {
+  opacity: 1;
+  pointer-events: auto;
+}
+.table-information-below{
+  border-left: 4px solid #5366A0;
+}
+
+.table-info-col {
+  margin-bottom: 10px;
+}
+
+.table-info-label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #5366A0;
+  margin-bottom: 2px;
+}
+
+.table-info-value {
+  color: #666C79;
+  margin-bottom: 8px;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+@media (max-width: 767.98px) {
+  .table-info-row > .table-info-col {
+    margin-bottom: 16px;
+  }
+}
+
+
+@media (min-width: 768px) and (max-width: 1368px) {
+  .table-hover{
+    overflow: hidden;
+  }
+  /* Table container with hidden scroll */
+  .table-hover {
+    overflow-x: auto;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .table-hover::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Edge */
+  }
+
+  .table-hover .table-wrapper {
+    min-width: 1300px; /* or whatever width you want for scrolling */
+    width: max-content;
+    display: block;
+  }
+
+  .second-page-header {
+    background: #f8f9fa;
+    z-index: 2;
+    position: sticky;
+    left: 0;
+    min-width: 1300px;
+  }
+  .table-hover {
+    display: block;
+    min-width: 200px;
+  }
+  .group-name {
+    font-size: 13px;
+  }
+  .group-table-names .truncate-text {
+    max-width: 133px;
+  }
+  .group-table-names:nth-child(2) .truncate-text {
+    max-width: 145px;
+  }
+  .group-content-names1 {
+    width: 259px;
+  }
+  .second-page-header{
+  gap: 71px;
+  }
+.group-section{
+  overflow: hidden;
+}
+.group-table-name{
+  width: 132px;
+}
+.typedescription {
+  width: 132px;
+}
+}
+.table-details-content {
+  container-type: inline-size;
+}
+@container (max-width: 470px) {
+  .table-detains-width {
+    width: 468px !important;
+  }
+}

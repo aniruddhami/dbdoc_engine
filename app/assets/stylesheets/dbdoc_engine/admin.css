@@ -1,0 +1,176 @@
+:root {
+  --primary-color: #3f6ad8;
+  --primary-hover: #2c4e9e;
+  --secondary-color: #6c757d;
+  --success-color: #3ac47d;
+  --info-color: #16aaff;
+  --warning-color: #f7b924;
+  --danger-color: #d92550;
+  --light-color: #f8f9fa;
+  --dark-color: #343a40;
+  --header-bg: #2c3e50;
+  --card-bg: #ffffff;
+  --border-color: #e9ecef;
+  --table-header-bg: #eef2f7;
+  --table-hover: #f6f9fc;
+}
+
+body {
+  background-color: var(--body-bg);
+}
+
+.btn-custom-primary {
+  background-color: #5366A0;
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.btn-custom-primary:hover {
+  background-color: #5366A0;
+  border-color: #5366A0;
+  color: white;
+}
+
+.btn-custom-success {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+  color: white;
+}
+
+.btn-custom-success:hover {
+  background-color: #2ea96b;
+  border-color: #2ea96b;
+  color: white;
+}
+
+.btn-custom-secondary {
+  background-color: #E7E8EA;
+  border-color: var(--secondary-color);
+  color: white;
+}
+
+.btn-custom-secondary:hover {
+  background-color: #5a6268;
+  border-color: #5a6268;
+  color: white;
+}
+
+.btn-custom-warning {
+  background-color: var(--warning-color);
+  border-color: var(--warning-color);
+  color: white;
+}
+
+.btn-custom-warning:hover {
+  background-color: #e0a800;
+  border-color: #e0a800;
+  color: white;
+}
+
+.btn-custom-danger {
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
+  color: white;
+}
+
+.btn-custom-danger:hover {
+  background-color: #c01c44;
+  border-color: #c01c44;
+  color: white;
+}
+
+.card-custom {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.table-custom th {
+  background-color: var(--table-header-bg);
+}
+
+.table-custom tr:hover {
+  background-color: var(--table-hover);
+}
+
+.text-custom-primary {
+  color: #5366A0 !important;
+}
+.text-custom-primary1 {
+  background-color: #5366A0 !important;
+}
+
+.text-custom-secondary {
+  color: #666C79 !important;
+}
+
+.color-badge {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.color-thin::-webkit-color-swatch {
+  height: 40% !important; /* Thinner swatch */
+  margin: auto 0; /* Vertical centering */
+  border: none;
+  border-radius: 4px; /* Rounded corners */
+}
+
+/* Fix for centering in the field */
+.color-thin {
+  display: flex;
+  align-items: center;
+}
+
+/* Custom height for Select2 */
+.select2-container .select2-selection--single {
+  height: 38px !important; /* Adjust this value as needed */
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  line-height: 38px !important; /* Should match the height value */
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 36px !important; /* Slightly smaller than the container height */
+}
+
+.required-field {
+  position: relative;
+}
+
+.required-field::after {
+  content: '*';
+  color: #dc3545;  /* Bootstrap danger color */
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.colour-circle{
+  width: 12px; 
+  height: 12px; 
+  display: inline-block;
+}
+.colour-circle-1{
+  width: 12px; 
+  height: 12px; 
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.truncate-by-width {
+  max-width: 300px;         /* Set your preferred width */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;    /* or block, depending on your layout */
+  vertical-align: bottom;   /* optional: aligns text nicely in table cells */
+}
+
+.hidden {
+  display: none !important;
+}

@@ -1,0 +1,30 @@
+<div class='d-flex align-items-center mb-2'>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-2 align-items-center" style="background: none; padding: 0; margin: 0;">
+      <li class="breadcrumb-item p-0 m-0">
+        <button
+          class="dbdocs-breadcrumb"
+          data-action="click->table-details#navigateToEcommerce"
+          type="button">
+          <%= t('dbdoc.tablegroups') %>
+        </button>
+      </li>
+      <% if local_assigns.key?(:group) && group %>
+        <li class="breadcrumb-item p-0 m-0 fw-bold">
+          <button
+            class="dbdocs-breadcrumb"
+            data-action="click->table-details#navigateToGroup"
+            data-group-id="<%= group.id %>"
+            type="button">
+            <%= group.group_name %>
+          </button>
+        </li>
+      <% end %>
+      <% if local_assigns.key?(:table) && table %>
+        <li class="breadcrumb-item active dbdoc-breadcrumb p-0 m-0" aria-current="page">
+          <%= table.table_name %>
+        </li>
+      <% end %>
+    </ol>
+  </nav>
+</div>

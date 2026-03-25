@@ -1,0 +1,212 @@
+.header {
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Top strip styling */
+.top-strip {
+  background-color: #FDFDFF;
+  padding-left: 0px !important;
+}
+.middle-buttons{
+  padding-left: 0px !important;
+}
+
+.retail-database {
+  color: #5366A0;
+}
+
+.database-documentation {
+  color: #999EA7;
+}
+
+/* Navigation buttons */
+.navigation-strip {
+  border-bottom: 1px solid #E7E8EA;
+}
+
+.nav-button {
+  background: #E7E8EA;
+  border: none;
+  font-size: 14px;
+  color: #5366A0;
+  transition: all 0.3s ease;
+  height: 30px;
+  text-decoration: none;
+}
+
+.nav-button:hover {
+  background-color: #5366A0;
+  color: #FFFFFF;
+  text-decoration: none !important;
+}
+
+.nav-button.active {
+  background-color: #5366A0 !important;
+  color: #FFFFFF !important;
+  text-decoration: none;
+}
+
+.button-icon {
+  height: 16px;
+  transition: filter 0.3s ease-in-out;
+}
+
+.nav-button:hover .button-icon,
+.nav-button.active .button-icon {
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}
+.dropdown-menu{
+  background-color: white;
+    border: 1px solid #e7e3e3;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 33%);
+}
+/* Language toggle button */
+.language-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+  .language-toggle:focus {
+    box-shadow: none;
+  }
+
+.language-toggle:hover {
+  transform: scale(1.1);
+}
+
+.language-flag {
+  width: 25px;
+  height: 25px;
+}
+.language-flag-japan {
+  width: 46px;
+  height: 36px;
+}
+.dropdown-toggle::after{
+  display: none !important;
+}
+
+.dropdown-menu {
+  right: 50px; /* Adjust as needed to position the dropdown menu */
+  left: auto;
+}
+/* Back button styling */
+/* .back-button {
+  background-color: #5366A0;
+  color: white;
+  border: none;
+  font-weight: bold;
+  border-radius: 19px;
+  padding-right: 15px;
+  padding-left: 15px;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  width: 87px;
+} */
+
+/* .back-button:hover {
+  background-color: #E7E8EA;
+  color: #5366A0;
+}
+
+.back-button:focus {
+  box-shadow: none;
+}
+
+.back-button i {
+  margin-right: 4px;
+} */
+.withback{
+  padding-left: 0px !important;
+}
+/* Admin icon circular button */
+.admin-circle-btn {
+  width: 26px;
+  height: 26px;
+  background: #E7E8EA;
+  transition: background 0.2s;
+}
+.admin-circle-btn:hover {
+  background: #d5d6da;
+}
+.admin-circle-btn .bi-person-fill-gear {
+  color: #666C79;
+  font-size: 16px;
+}
+.role-circle-btn {
+  width: 25px;
+  height: 25px;
+  background: #5366A0;
+}
+.role-circle-btn .bi {
+  color: #fff;
+  font-size: 15px;
+}
+.role-dropdown .dropdown-menu {
+  min-width: 90px;
+  right: 0;
+  left: auto;
+}
+.right-avatar{
+  height: 24px;
+}
+.log-out-text{
+  font-size: 12px;
+}
+.language-japan-flag{
+  height: 29px;
+  width: 38px;
+}
+.back-main-btn {
+  height: 28px;
+  padding: 0 18px;
+  background: #E7E8EA;
+  color: #364380;
+  border-radius: 14px;
+  font-size: 13px;
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgba(54, 67, 128, 0.07);
+  letter-spacing: 0.02em;
+}
+.back-main-btn:hover {
+  background: #364380;
+  color: #fff;
+  text-decoration: none;
+}
+.dbdoc-footer {
+  width: 100vw;
+  color: #5366A0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  padding: 0;
+}
+
+.footer-content {
+  margin: 0 auto;
+  padding: 7px 60px 7px 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.footer-version {
+  color: #5366A0;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+
+@media (min-width: 768px) and (max-width: 1368px) {
+  /* Maintain header layout */
+  .top-strip {
+    padding: 8px 12px !important;
+  }
+}

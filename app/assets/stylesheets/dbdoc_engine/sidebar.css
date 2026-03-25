@@ -1,0 +1,296 @@
+/* Sidebar structure with gradient background */
+.sidebar {
+  background: linear-gradient(to bottom, #829ED4, #364380);
+  width: 250px;
+  border-right: none;
+  transition: width 0.3s ease;
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE & Edge */
+}
+.sidebar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Sidebar content container */
+.sidebar-content {
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE & Edge */
+}
+.sidebar-content::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+#toggleSidebar img {
+  cursor: pointer;
+}
+
+/* Database categories heading */
+.database-categories-title {
+  color: #DBDADA;
+  letter-spacing: 0.5px;
+}
+
+/* Search container styling */
+.search-container {
+  border: none;
+  background-color: rgba(255, 255, 255, 0.32);
+  padding: 8px 12px !important;
+}
+.search-container img {
+  height: 15px;
+  filter: brightness(0) invert(1);
+  margin-right: 8px;
+}
+
+#searchInput {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+  width: 100%;
+  outline: none;
+}
+
+#searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Group by container styling */
+.group-by-container {
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+.group-by-container img {
+  height: 15px;
+  filter: brightness(0) invert(1);
+  margin-right: 8px;
+  background-color: transparent;
+}
+
+.groupby-text {
+  font-size: 12px;
+}
+#toggle-groups img {
+  height: 12px;
+  filter: brightness(0) invert(1);
+}
+.group-text {
+  font-size: 14px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Group, table and column styling */
+.group {
+  padding: 4px 0;
+}
+.column {
+  padding-left: 40px;
+  margin: 4px 0;
+}
+
+/* Arrow image styling */
+.arrow-image {
+  height: 10px;
+  /* filter: brightness(0) invert(1); */
+  transition: transform 0.2s ease;
+}
+
+/* Rotation for expanded state */
+.table-list.visible + .group-toggle .arrow-image,
+.column-list.visible + .group-toggle .arrow-image {
+  transform: rotate(90deg);
+}
+
+/* List visibility */
+.table-list, .column-list {
+  display: none;
+  margin-top: 5px;
+}
+
+.table-list.visible, .column-list.visible {
+  display: block;
+}
+
+/* Highlight for search */
+.highlight {
+  background-color: rgba(255, 255, 0, 0.4);
+  color: white;
+  font-weight: bold;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* Resizer styling */
+.sidebar-resizer {
+  width: 5px;
+  height: 100%;
+  cursor: ew-resize;
+  background-color: rgba(0, 0, 0, 0);
+  z-index: 1000;
+}
+
+.sidebar-resizer:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Toggle button styling */
+.sidebar-toggle-button {
+  transform: translateY(-50%);
+  width: 20px;
+  height: 40px;
+  background: white;
+  border-radius: 4px;
+  z-index: 1001;
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.1);
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+.sidebar-toggle-button img {
+  width: 10px;
+  height: 10px;
+  transition: transform 0.3s;
+}
+
+/* Collapsed sidebar styling */
+.sidebar.closed {
+  width: 20px !important;
+}
+
+.sidebar.closed .sidebar-content {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sidebar.closed .sidebar-toggle-button img {
+  transform: rotate(180deg);
+}
+
+/* Ensure toggle button remains visible */
+.sidebar.closed .sidebar-toggle-button {
+  right: 0;
+  visibility: visible !important;
+  opacity: 1;
+}
+
+/* Removal of the language button */
+.language-button {
+  display: none;
+}
+#no-matches-message {
+  color: white;
+  font-style: italic;
+  padding: 15px;
+  text-align: center;
+  margin-top: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+/* Hover effect for sidebar items */
+.group-row:hover, .table-row:hover, .column-row:hover {
+  background-color: rgba(255, 255, 255, 0.32);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Active/selected item styling */
+.sidebar-item-active {
+  background-color: rgba(255, 255, 255, 0.32);
+  border-radius: 4px;
+}
+
+/* Apply padding to the text elements to make the hover/active area more visible */
+.group-text, .table-name, .column-name {
+  padding: 3px 5px;
+  display: inline-block;
+  transition: background-color 0.2s ease;
+}
+/* Existing tooltip styles */
+.sidebar-tooltip {
+  position: fixed;
+  background-color: white;
+  color: #5366A0;
+  font-weight: 400;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  max-width: 250px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1100;
+  visibility: hidden;
+  display: none;
+  border: 1px solid #5366A0;
+  margin-left: -15px;
+}
+.sidebar-tooltip:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -10px;
+  transform: translateY(-50%);
+  border-width: 10px 10px 10px 0;
+  border-style: solid;
+  border-color: transparent #5366A0 transparent transparent;
+}
+
+.sidebar-tooltip:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  transform: translateY(-50%);
+  border-width: 9px 9px 9px 0;
+  border-style: solid;
+  border-color: transparent white transparent transparent;
+}
+
+
+.sidebar-tooltip.visible {
+  opacity: 1;
+  visibility: visible; /* Add this line */
+  display: block;
+}
+
+.tooltip-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.tooltip-line {
+  margin-bottom: 5px;
+}
+
+.tooltip-label {
+  color: #5366A0;
+  margin-right: 5px;
+}
+
+.tooltip-value {
+  font-weight: bold;
+  color: #2C3E82;
+}
+.logodb{
+  height: 27px;
+}
+/* Update active item styling to target rows instead of text */
+.group-row.sidebar-item-active, 
+.table-row.sidebar-item-active, 
+.column-row.sidebar-item-active {
+  background-color: rgba(255, 255, 255, 0.32);
+  border-radius: 4px;
+}
+
+@media (min-width: 768px) and (max-width: 1368px) {
+  /* Keep sidebar content readable */
+  .group-text, .table-name, .column-name {
+    font-size: 13px;
+  }
+  
+  .database-categories-title {
+    font-size: 14px;
+  }
+}

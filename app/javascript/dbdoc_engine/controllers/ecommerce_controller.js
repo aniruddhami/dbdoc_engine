@@ -1,0 +1,73 @@
+import { Controller } from '@hotwired/stimulus';
+
+export default class extends Controller {
+  static targets = ['groupContent', 'viewButton', 'tableGroups'];
+
+  connect() {
+    // Initialize clickable rows when the controller connects
+    this.initializeClickableRows();
+  }
+
+  /**
+   * Toggles the visibility of the group content when the view button is clicked.
+   * @param {Event} event - The click event triggered by the user.
+   */
+  toggleGroupContent(event) {
+    // Get the button that was clicked
+    const viewButton = event.currentTarget;
+    
+    // Find the closest group section to the clicked button
+    const groupSection = viewButton.closest('.group-section');
+    
+    // Find the associated group content using the Stimulus target
+    const groupContent = groupSection.querySelector('[data-ecommerce-target="groupContent"]');
+    
+    // Toggle the 'active' class on the view button
+    viewButton.classList.toggle('active');
+    
+    // Toggle the visibility of the group content based on the button state
+    if (viewButton.classList.contains('active')) {
+      groupContent.classList.add('active');
+    } else {
+      groupContent.classList.remove('active');
+    }
+    
+    // Prevent the event from bubbling up to the header
+    event.stopPropagation();
+  }
+  
+  /**
+   * Toggles the group content when the header is clicked
+   * @param {Event} event - The click event triggered by the user.
+   */
+  toggleGroupContentHeader(event) {
+    // Find the closest group section to the clicked header
+    const groupSection = event.currentTarget.closest('.group-section');
+    
+    // Find the view button and group content
+    const viewButton = groupSection.querySelector('[data-ecommerce-target="viewButton"]');
+    const groupContent = groupSection.querySelector('[data-ecommerce-target="groupContent"]');
+    
+    // Toggle the 'active' class on the view button
+    viewButton.classList.toggle('active');
+    
+    // Toggle the visibility of the group content based on the button state
+    if (viewButton.classList.contains('active')) {
+      groupContent.classList.add('active');
+    } else {
+      groupContent.classList.remove('active');
+    }
+  }
+  
+  /**
+   * Initialize clickable table rows
+   */
+  initializeClickableRows() {
+    document.addEventListener('click', (event) => {
+      const row = event.target.closest('.group-table-row');
+      if (row && row.dataset.tableLink && !event.target.closest('.table-link')) {
+        window.location.href = row.dataset.tableLink;
+      }
+    });
+  }
+}

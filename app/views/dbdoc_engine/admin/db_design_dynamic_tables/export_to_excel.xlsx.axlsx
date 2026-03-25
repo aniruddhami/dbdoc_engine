@@ -1,0 +1,135 @@
+# app/views/admin/db_design/dynamic_tables/export_to_excel.xlsx.axlsx
+# rubocop:disable Metrics/BlockLength
+wb = xlsx_package.workbook
+
+t = ->(key) { I18n.t("dbdoc.excel.#{key}") }
+
+# Table Info Sheet
+wb.add_worksheet(name: @table.table_name.truncate(30, omission: "")) do |sheet|
+  sheet.sheet_view.show_grid_lines = false
+  # Styles
+  detail_header_style = sheet.styles.add_style(
+    bg_color: "FFFF00",
+    border: { style: :thin, color: "000000" }
+  )
+  column_header_style = sheet.styles.add_style(
+    bg_color: "FFFFFF",
+    b: true,
+    border: { style: :medium, color: "000000" },
+    alignment: { horizontal: :center, vertical: :center }
+  )
+  detail_cell_style = sheet.styles.add_style(
+    border: { style: :thin, color: "000000" },
+    alignment: { horizontal: :left }
+  )
+  centered_cell_style = sheet.styles.add_style(
+    border: { style: :thin, color: "000000" },
+    alignment: { horizontal: :center }
+  )
+  note_header_style = sheet.styles.add_style(
+    bg_color: "FFFFFF",
+    border: { style: :thin, color: "000000" },
+    alignment: { horizontal: :center }
+  )
+  no_border_style = sheet.styles.add_style(
+    bg_color: "FFFFFF"
+  )
+
+  # Table Header Section
+  sheet.add_row [ "", t.call("category"), t.call("master") ], style: [ no_border_style, detail_header_style, detail_header_style ]
+
+  sheet.rows.size
+
+  sheet.add_row([ "", t.call("no"), "1" ], style: [ no_border_style, detail_header_style, detail_cell_style ])
+  sheet.add_row([ "", t.call("physical_table_name"), @table.physical_table_name ], style: [ no_border_style, detail_header_style, detail_cell_style ])
+  sheet.add_row([ "", t.call("logical_table_name"), @table.table_name ], style: [ no_border_style, detail_header_style, detail_cell_style ])
+  sheet.add_row([ "", t.call("version"), "1.0" ], style: [ no_border_style, detail_header_style, detail_cell_style ])
+  sheet.add_row([ "", t.call("created_by"), @table.created_by ], style: [ no_border_style, detail_header_style, detail_cell_style ])
+  sheet.add_row([ "", t.call("created_date"), @table.created_at&.strftime("%Y-%m-%d") ], style: [ no_border_style, detail_header_style, detail_cell_style ])
+  sheet.add_row([ "", t.call("updated_by"), @table.updated_by ], style: [ no_border_style, detail_header_style, detail_cell_style ])
+  sheet.add_row([ "", t.call("updated_date"), @table.updated_at&.strftime("%Y-%m-%d")  ], style: [ no_border_style, detail_header_style, detail_cell_style ])
+
+  # Empty row
+  sheet.add_row []
+
+  # Note section
+  sheet.rows.size
+  sheet.add_row([ "", t.call("overview") ], style: [ no_border_style, note_header_style ])
+  desc_row = sheet.rows.size + 1
+
+  note_border_style = sheet.styles.add_style(
+    border: { style: :medium, color: "000000" }
+  )
+
+  note_row_data = [ "" ]
+  note_row_data += [ @table.description.to_s ] + [ "" ] * 12
+  sheet.add_row(note_row_data, style: [ no_border_style ] + Array.new(13, note_border_style), height: 20)
+
+  sheet.merge_cells("B#{desc_row}:N#{desc_row}")
+
+  # Empty rows
+  sheet.add_row []
+  sheet.add_row []
+
+  # First column header row
+  first_header_row_styles = Array.new(14, no_border_style)
+  first_header_row_styles[3] = column_header_style
+  first_header_row_styles[4] = column_header_style
+  first_header_row_styles[5] = column_header_style
+
+  sheet.add_row [
+    "", "", "", t.call("data_type"), t.call("length"), t.call("decimal_places"), "", "", "", "", "", "", "", ""
+  ], style: first_header_row_styles, height: 20
+
+  # Column details header
+  sheet.add_row [
+    "No",
+    t.call("logical_column_name"),
+    t.call("physical_column_name"),
+    t.call("data_type"),
+    t.call("length"),
+    t.call("decimal_places"),
+    t.call("not_null"),
+    t.call("default"),
+    "PK",
+    "FK",
+    "CK",
+    "UK",
+    "INDEX",
+    t.call("remark")
+  ], style: Array.new(14, column_header_style), height: 40
+
+  # Column details
+  @table.db_design_dynamic_columns.each_with_index do |column, col_idx|
+    row_styles = Array.new(14, detail_cell_style)
+
+    (4..12).each do |idx|
+      row_styles[idx] = centered_cell_style
+    end
+
+    length_display = column.length.present? ? "#{column.length} bytes" : ""
+
+    col_data = [
+      col_idx + 1,
+      column.column_name,
+      column.physical_column_name,
+      column.data_type,
+      length_display,
+      column.decimal_precision,
+      column.not_null ? "〇" : "",
+      column.default_value,
+      column.is_primary_key ? "〇" : "",
+      column.is_foreign_key ? "〇" : "",
+      column.is_candidate_key ? "〇" : "",
+      column.is_unique_key ? "〇" : "",
+      column.is_indexed ? "〇" : "",
+      column.description
+    ]
+    sheet.add_row col_data, style: row_styles
+  end
+
+  # Set column widths
+  sheet.column_widths 5, 25, 30, 30, 15, 15, 20, 10, 5, 5, 5, 5, 10, 40
+end
+
+# rubocop:enable Metrics/BlockLength

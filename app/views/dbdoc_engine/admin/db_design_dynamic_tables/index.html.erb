@@ -1,0 +1,109 @@
+<div class='container-fluid mt-4 ps-5 pe-5'>
+<!-- Custom Styled Breadcrumbs -->
+  <div class='d-flex align-items-center mb-3 breadcrumb-container'>
+    <nav aria-label="breadcrumb">
+  <ol class="breadcrumb mb-3 breadcrumb-container align-items-center">
+    <li class="breadcrumb-item p-0 m-0">
+      <a href="<%= dbdoc_engine.root_path %>" class="text-decoration-none text-muted">
+        <small><i class="bi bi-house-door pe-2"></i></small>
+      </a>
+    </li>
+    <li class="breadcrumb-item p-0 m-0">
+      <a href="<%= dbdoc_engine.admin_dashboard_path(locale: I18n.locale) %>" class="text-decoration-none text-muted pe-2">
+        <small><%= t('dbdoc.dashboardbread') %></small>
+      </a>
+    </li>
+    <li class="breadcrumb-item active p-0 m-0" aria-current="page">
+      <small><span class="text-custom-primary fw-medium"><%= t('dbdoc.dynamic_tables_header') %></span></small>
+    </li>
+  </ol>
+</nav>
+  </div>
+
+  <!-- Page Heading with Stats Summary -->
+  <div class='mb-4'>
+    <div class='d-flex justify-content-between align-items-center mb-4'>
+      <h4 class='fw-bold mb-0 text-custom-primary'>
+        <%= t('dbdoc.dynamic_tables') %>
+      </h4>
+
+      <!-- Quick Stats & Download Button -->
+      <div class='d-flex gap-3'>
+        <div class='rounded-pill px-3 py-2 shadow d-flex align-items-center'>
+          <small><i class='bi bi-folder text-success me-2'></i></small>
+          <span><small><strong><%= @total_group_count %></strong> <%= t('dbdoc.groups') %></small></span>
+        </div>
+        <div class='rounded-pill px-3 py-2 shadow d-flex align-items-center'>
+          <small><i class='bi bi-table text-primary me-2'></i></small>
+          <span><small><strong><%= @total_table_count %></strong> <%= t('dbdoc.tables') %></small></span>
+        </div>
+        <%= link_to dbdoc_engine.export_all_to_excel_admin_db_design_dynamic_tables_path(format: :xlsx),
+                    class: 'btn btn-outline-primary',
+                    target: '_blank',
+                    data: { turbo: false } do %>
+          <small><i class='bi bi-download'></i></small>
+        <% end %>
+      </div>
+    </div>
+    <!-- Combined Search, Filter and Action Buttons Section -->
+    <div class='row mb-3'>
+      <div class='col-lg-8 col-md-7 col-sm-12 mb-2 mb-md-0'>
+        <%= form_with url: admin_db_design_dynamic_tables_path, method: :get, data: { controller: 'auto-submit', turbo_frame: 'tables_results' } do |f| %>
+          <%= f.hidden_field :locale, value: I18n.locale %>
+          <div class='input-group'>
+            <!-- Search Icon -->
+            <span class='input-group-text bg-white border-end-0'>
+              <small><i class='bi bi-search text-muted'></i></small>
+            </span>
+
+            <!-- Search Field -->
+            <%= f.text_field :search, value: params[:search], class: 'form-control border-start-0', placeholder: t('dbdoc.search_admin'), data: { action: 'input->auto-submit#submit' } %>
+            <!-- Group Filter Dropdown -->
+            <div class='col-md-4 ms-2' data-controller="select2">
+              <%= f.select :group_filter,
+                           group_filter_options(@groups, params[:group_filter]),
+                           { prompt: t('dbdoc.select_table_group') },
+                           {
+                             class: 'form-select border-start-0',
+                             data: {
+                               action: 'change->auto-submit#submit',
+                               select2_target: "select",
+                               select2_placeholder_value: t('dbdoc.select_table_group')
+                             }
+                           } %>
+            </div>
+
+            <!-- Clear Button -->
+            <% if params[:search].present? || params[:group_filter].present? %>
+              <%= link_to dbdoc_engine.admin_db_design_dynamic_tables_path, class: 'btn btn-outline-secondary' do %>
+                <small><i class='bi bi-x-circle'></i><%= t('dbdoc.clear') %></small>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Action Buttons Section -->
+      <div class='col-lg-4 col-md-5 col-sm-12 d-flex justify-content-md-end justify-content-sm-start mt-2 mt-md-0'>
+        <div class='d-flex gap-2'>
+          <!-- Show Deleted Tables (only for superadmin) -->
+          <% if can_delete? %>
+            <%= link_to dbdoc_engine.deleted_tables_admin_db_design_dynamic_tables_path, class: 'btn btn-outline-danger btn-sm shadow-sm d-flex align-items-center' do %>
+              <small><i class='bi bi-trash me-1'></i><span class="d-none d-sm-inline"><%= t('dbdoc.show_deleted') %></span></small>
+            <% end %>
+          <% end %>
+
+          <!-- New Table (for admin and superadmin) -->
+          <% if can_edit? %>
+            <%= link_to dbdoc_engine.new_admin_db_design_dynamic_table_path, class: 'btn btn-outline-success btn-sm shadow-sm d-flex align-items-center' do %>
+              <small><i class='bi bi-plus-circle-fill me-1'></i><span class="d-none d-sm-inline"><%= t('dbdoc.new') %></span></small>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tables List Partial -->
+    <%= render 'table_index', tables: @tables %>
+  </div>
+</div>

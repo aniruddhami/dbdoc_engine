@@ -1,0 +1,7 @@
+<div class='table-groups' data-ecommerce-target='tableGroups'>
+  <%# Iterate through each table group, including associated dynamic tables to optimize queries %>
+  <% fetch_table_groups.each do |group| %>
+    <%# Render the partial for each group, passing the group object %>
+    <%= render 'dbdoc_engine/home/partials/group_section', group: group %>
+  <% end %>
+</div>

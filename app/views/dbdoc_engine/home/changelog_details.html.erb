@@ -1,0 +1,80 @@
+<%# Changelog Details Page
+    Shows detailed information about a specific change record %>
+<div class='changelog-2-down py-4 pe-4'>
+  <!-- Back Button -->
+  <div class='mb-3'>
+    <%# Back to Change History link %>
+    <%= link_to dbdoc_engine.changelogs_path, class: 'btn back-history d-flex align-items-center' do %>
+      <i class='bi bi-arrow-left me-2'></i><%= t('dbdoc.back_to_change_history') %>
+    <% end %>
+  </div>
+  <!-- Change Details Card -->
+  <div class='card shadow-sm'>
+    <div class='card-header top'>
+      <h5 class='mb-0'><%= t('dbdoc.change_details') %></h5>
+    </div>
+    <div class='card-body'>
+      <%# Change metadata section %>
+      <div class='row mb-4'>
+        <%# Date and time information %>
+        <div class='col-md-6'>
+          <p class='changelog-2-content mb-1'><%= t('dbdoc.date_and_time') %></p>
+          <p class='changelog-2'><%= @changelog.change_timestamp.strftime('%Y-%m-%d %H:%M:%S') %></p>
+        </div>
+        <%# Changed by information %>
+        <div class='col-md-6'>
+          <p class='changelog-2-content mb-1'><%= t('dbdoc.changed_by') %></p>
+          <p class='changelog-2'><%= @changelog.changed_by %></p>
+        </div>
+        <%# Action type information %>
+        <div class='col-md-6'>
+          <p class='changelog-2-content mb-1'><%= t('dbdoc.action') %></p>
+          <p class='changelog-2'><%= format_action_badge(@changelog.action_type) %></p>
+        </div>
+        <%# Entity type information %>
+        <div class='col-md-6'>
+          <p class='changelog-2-content mb-1'><%= t('dbdoc.entity_type') %></p>
+          <p class='changelog-2'><%= format_entity_type(@changelog.entity_type) %></p>
+        </div>
+        <%# Entity name information %>
+        <div class='col-12'>
+          <p class='changelog-2-content mb-1'><%= t('dbdoc.entity_name') %></p>
+          <p class='changelog-2'><%= @changelog.entity_name %></p>
+        </div>
+        <%# Change description %>
+        <div class='col-12'>
+          <p class='changelog-2-content mb-1'><%= t('dbdoc.description') %></p>
+          <div class='description_notes border rounded p-3 bg-light'>
+            <%= @changelog.description %>
+          </div>
+        </div>
+      </div>
+      <%# Value comparison section - only shows when values are available %>
+      <% if @changelog.previous_values.present? || @changelog.new_values.present? %>
+        <div class='pt-4'>
+          <h5 class='change-details mb-3'><%= t('dbdoc.change_details') %></h5>
+          <div class='row'>
+            <%# Previous values section %>
+            <% if @changelog.previous_values.present? %>
+              <div class='col-md-6'>
+                <h6 class='text-danger'><%= t('dbdoc.previous_values') %></h6>
+                <div class='border border-danger rounded p-3 bg-light'>
+                  <pre class='text-muted mb-0'><%= JSON.pretty_generate(@changelog.previous_values) %></pre>
+                </div>
+              </div>
+            <% end %>
+            <%# New values section %>
+            <% if @changelog.new_values.present? %>
+              <div class='col-md-6'>
+                <h6 class='text-success'><%= t('dbdoc.new_values') %></h6>
+                <div class='border border-success rounded p-3 bg-light'>
+                  <pre class='text-muted mb-0'><%= JSON.pretty_generate(@changelog.new_values) %></pre>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

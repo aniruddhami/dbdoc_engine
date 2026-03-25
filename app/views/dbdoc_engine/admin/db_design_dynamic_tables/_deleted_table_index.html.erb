@@ -1,0 +1,110 @@
+<div class='card card-custom shadow mb-4'>
+  <div class='card-body p-0'>
+    <div class='table-responsive p-1'>
+      <!-- Table for displaying deleted dynamic tables -->
+      <table class='table mb-0 fs-6'>
+        <thead class='table-secondary bg-light'>
+          <tr>
+            <!-- Table Group Column Header -->
+            <th class='text-custom-secondary' width="20%"><small><i class='bi bi-folder me-2'></i><%= t('dbdoc.table_group') %></small></th>
+            <!-- Table Name Column Header -->
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.table_name') %></small></th>
+            <!-- Columns Count Header -->
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.columns') %></small></th>
+            <!-- Description Header -->
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.description') %></small></th>
+            <!-- Deleted At Timestamp Header -->
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.deleted_at') %></small></th>
+            <!-- Actions Header -->
+            <th class='text-custom-secondary' width="20%"><small><%= t('dbdoc.actions') %></small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Group tables by their table group (including soft-deleted groups) -->
+          <% grouped_tables = tables.group_by { |table| 
+               # Find the table group including soft-deleted ones
+               if table.db_design_table_group_id.present?
+                 DbdocEngine::DbDesignTableGroup.with_deleted.find_by(id: table.db_design_table_group_id)
+               else
+                 nil
+               end
+             } %>
+          <% grouped_tables.each do |group, tables| %>
+            <% tables.each_with_index do |table, index| %>
+              <!-- Deleted Table Row -->
+              <tr class='table-danger bg-opacity-10'>
+                <% if index == 0 %>
+                  <!-- Display group info only once per group -->
+                  <td class='fw-medium border-end bg-light bg-opacity-25' rowspan='<%= tables.length %>'>
+                    <% if group %>
+                      <!-- Group name with color dot and deleted indicator -->
+                      <small><div class='d-flex align-items-center'>
+                        <span class='me-2 rounded-circle colour-circle' style='background-color: <%= group.group_color %>;'></span>
+                        <span>
+                          <%= group.group_name %> (<%= tables.size %>)
+                          <% if group.deleted_at.present? %>
+                            <br><span class='text-danger'><i class='bi bi-trash-fill me-1'></i>Deleted Group</span>
+                          <% end %>
+                        </span>
+                      </div></small>
+                    <% else %>
+                      <!-- Ungrouped Label -->
+                      <small><span class='text-muted'>Ungrouped</span></small>
+                    <% end %>
+                  </td>
+                <% end %>
+                <!-- Table name and physical name -->
+                <td class='fw-medium'>
+                  <small><div><%= table.table_name %></div>
+                  <small class='text-muted'><%= table.physical_table_name %></small></small>
+                </td>
+                <!-- Column count badge -->
+                <td>
+                  <small><span class='ms-4'>
+                    <%= table.db_design_dynamic_columns.size %>
+                  </span></small>
+                </td>
+                <!-- Table description -->
+                <td>
+                <div class='description-text truncate-by-width' data-bs-toggle="tooltip" title="<%= table.description %>">
+                  <small><%= table.description %></small>
+                </div>
+                </td>
+                <!-- Deleted at timestamp -->
+                <td>
+                  <small><small class='text-danger'>
+                    <i class='bi bi-calendar-x me-1'></i>
+                    <%= table.deleted_at&.strftime('%Y-%m-%d %H:%M') %>
+                  </small></small>
+                </td>
+                <!-- Restore and Delete Permanently Actions -->
+                <td>
+                  <small><div class='d-flex justify-content-end gap-2'>
+                    <!-- Restore button -->
+                    <%= button_to dbdoc_engine.restore_admin_db_design_dynamic_table_path(table),
+                                method: :patch,
+                                data: {turbo: false },
+                                class: 'btn btn-outline-success btn-sm px-2 shadow-sm' do %>
+                      <i class='bi bi-arrow-counterclockwise'></i>
+                    <% end %>
+                    <!-- Permanent delete button -->
+                    <%= button_to dbdoc_engine.permanent_destroy_admin_db_design_dynamic_table_path(table),
+                                method: :delete,
+                                data: { confirm: t('dbdoc.confirm_permanent_delete'), turbo: false },
+                                class: 'btn btn-outline-danger btn-sm px-2 shadow-sm' do %>
+                      <i class='bi bi-trash-fill'></i>
+                    <% end %>
+                  </div></small>
+                </td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+      <!-- Pagination controls -->
+      <div class='d-flex mt-3 justify-content-end p-3'>
+        <small><%= paginate tables, theme: 'dbdoc_engine' %></small>
+      </div>
+    </div>
+  </div>
+</div>

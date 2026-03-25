@@ -1,0 +1,84 @@
+<!-- Group section with a colored left border based on the group's color -->
+<div class='bg-white rounded-1 shadow-sm mb-4 group-section' style='border-left: 4px solid <%= group.group_color %>;'>
+
+  <!-- Group Header Section -->
+  <div class='d-flex align-items-center justify-content-between py-2 px-3 shadow-sm group-header' data-action='click->ecommerce#toggleGroupContentHeader'>
+    <div class='main-left'>
+      <div class='d-flex align-items-center me-3 group-header-left'>
+        <%# Group table count badge with semi-transparent background %>
+        <div class='badge d-inline-flex align-items-center justify-content-center rounded-circle ms-2 fw-bold group-count-badge' style='<%= group_badge_style(group) %>'>
+          <%= group.db_design_dynamic_tables.size %>
+        </div>
+      </div>
+      <span class='group-name'><%= group.group_name %></span>
+    </div>
+
+    <%# Toggle button to show/hide group content %>
+    <button class='border-0 rounded-pill fw-medium fs-7 py-1 px-4 view-button'
+            data-ecommerce-target='viewButton'
+            data-action='click->ecommerce#toggleGroupContent'>
+      <%= t('dbdoc.view') %>
+    </button>
+  </div>
+
+  <!-- Collapsible group content (initially hidden) -->
+  <div class='group-content' data-ecommerce-target='groupContent'>
+    <%# Table listing with headers included in the table %>
+    <div class='group-content-inner table-responsive'>
+      <table class='content-table'>
+        <thead>
+          <tr class='group-content-header'>
+            <th class='group-content-names ecommercename' width='25%'><%= t('dbdoc.name') %></th>
+            <th class='group-content-names' width='25%'><%= t('dbdoc.physicalname') %></th>
+            <th class='group-content-names' width='15%'><%= t('dbdoc.columns') %></th>
+            <th class='group-content-notes' width='30%'><%= t('dbdoc.remarks') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if group.db_design_dynamic_tables.any? %>
+            <% group.db_design_dynamic_tables.each do |table| %>
+             <tr class='group-table-row ecommercerow' data-table-link='<%= dbdoc_engine.table_details_path(table.id) %>'>
+                <%# Table name with colored square icon %>
+                <td class='group-table-names name-column'>
+                  <svg width='11' height='11' viewBox='0 0 11 11' xmlns='http://www.w3.org/2000/svg'>
+                    <rect width='11' height='11' fill='<%= group.group_color %>'/>
+                  </svg>
+                  <a href='<%= dbdoc_engine.table_details_path(table.id) %>' class='table-link'>
+                    <span><%= table.table_name %></span>
+                  </a>
+                </td>
+
+                <%# Japanese/physical table name %>
+                <td class='group-table-names japanese-name-column'>
+                  <span><%= table.physical_table_name || 'N/A' %></span>
+                </td>
+
+                <%# Column count %>
+                <td class='ms-3 group-table-names count-column'>
+                  <%= table_column_count(table) %>
+                </td>
+
+                <%# Table description %>
+                <td class='group-table-notes notes-column'>
+                  <div class='column-description text-truncate third-color' title='<%= table.description %>'>
+                    <% if table.description.present? %>
+                      <%= table.description.split.first(6).join(' ') %><%= table.description.split.count > 6 ? '...' : '' %>
+                    <% else %>
+                      <small>-</small>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          <% else %>
+            <tr>
+              <td colspan='4' class='notablesmessage'>
+                <%= t('dbdoc.no_tables_created_in_this_group_yet') %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

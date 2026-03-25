@@ -1,0 +1,9 @@
+<div class='table-details-content' data-controller='table-details'>
+  <div class='table-detains-width py-4 pe-4'>
+    <%= render 'dbdoc_engine/home/partials/table_information_section', group: @group, table: @table %>
+    <div style="margin-bottom: 20px;"></div>
+    <div class='shadow rounded-3 main-content-body'>
+      <%= render 'dbdoc_engine/home/partials/table_section', group: @group, table: @table, columns_count: @columns_count %>
+    </div>
+  </div>
+</div>
